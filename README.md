@@ -10,8 +10,8 @@
 </div>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=4fc8ead7">
-  <img alt="3599 contributions in the last year" src="out/hero-light.svg?v=5d3f69a1">
+  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=aae0153c">
+  <img alt="3600 contributions in the last year" src="out/hero-light.svg?v=541eb6a9">
 </picture>
 
 <p align="center"><a href="https://forze.in">forze.in</a> &nbsp;·&nbsp; <a href="https://linkedin.com/in/arhambegani">linkedin</a></p>
@@ -83,15 +83,15 @@ Historical landings, manually verified against upstream commits. These receipts 
 
 | Project | Contribution | Status |
 | --- | --- | --- |
+| [awesome-ai-apps](https://github.com/Arindam200/awesome-ai-apps) | [feat: add A2A collaboration example with Agno and LangGraph · #368](https://github.com/Arindam200/awesome-ai-apps/pull/368) | Open |
+| [pyrefly](https://github.com/pyrefly-org/pyrefly) | [Semantic tokens quoted annotations · #5801](https://github.com/pyrefly-org/pyrefly/pull/5801) | Open |
 | [napari](https://github.com/napari/napari) | [Display channel-first RGB images as a single layer · #9945](https://github.com/napari/napari/pull/9945) | Open |
 | [prettier](https://github.com/prettier/prettier) | [Fix unstable comments before generic function type parameters · #20374](https://github.com/prettier/prettier/pull/20374) | Open |
 | [bokeh](https://github.com/bokeh/bokeh) | [Accept categorical coordinates in glyph type hints · #15810](https://github.com/bokeh/bokeh/pull/15810) | Open |
 | [mne-python](https://github.com/mne-tools/mne-python) | [Align complex Welch coefficient scaling with multitaper · #14574](https://github.com/mne-tools/mne-python/pull/14574) | Open |
-| [pyrefly](https://github.com/pyrefly-org/pyrefly) | [Semantic tokens quoted annotations · #5801](https://github.com/pyrefly-org/pyrefly/pull/5801) | Open |
 | [oxc](https://github.com/oxc-project/oxc) | [feat(linter): add \`node/require-child-process-timeout\` rule · #28926](https://github.com/oxc-project/oxc/pull/28926) | Open |
 | [github-mcp-server](https://github.com/github/github-mcp-server) | [feat: Support choosing the merge commit author email · #3852](https://github.com/github/github-mcp-server/pull/3852) | Open |
 | [deno](https://github.com/denoland/deno) | [fix(ext/http): honor Connection: close in HTTP/1 responses · #37067](https://github.com/denoland/deno/pull/37067) | Open |
-| [awesome-ai-apps](https://github.com/Arindam200/awesome-ai-apps) | [feat: add A2A collaboration example with Agno and LangGraph · #368](https://github.com/Arindam200/awesome-ai-apps/pull/368) | Open |
 | [excalidraw](https://github.com/excalidraw/excalidraw) | [fix(app): show recovery instructions when the editor cannot load · #12668](https://github.com/excalidraw/excalidraw/pull/12668) | Open |
 | [pygments](https://github.com/pygments/pygments) | [Recognize regular expression literals in the Vala lexer · #3497](https://github.com/pygments/pygments/pull/3497) | Open |
 | [xarray](https://github.com/pydata/xarray) | [Document map\_over\_datasets callback outputs · #11931](https://github.com/pydata/xarray/pull/11931) | Open |
@@ -126,13 +126,13 @@ Historical landings, manually verified against upstream commits. These receipts 
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/stats-dark.svg?v=6adf60b3">
-  <img alt="language and repository stats" src="out/stats-light.svg?v=49d05161">
+  <source media="(prefers-color-scheme: dark)" srcset="out/stats-dark.svg?v=ea4e0811">
+  <img alt="language and repository stats" src="out/stats-light.svg?v=b12767e6">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/heatmap-dark.svg?v=c364c41c">
-  <img alt="155 active days in the last year" src="out/heatmap-light.svg?v=512db7e0">
+  <source media="(prefers-color-scheme: dark)" srcset="out/heatmap-dark.svg?v=655ef2e9">
+  <img alt="156 active days in the last year" src="out/heatmap-light.svg?v=f7ba7903">
 </picture>
 
 <picture>
