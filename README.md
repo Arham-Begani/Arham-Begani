@@ -10,8 +10,8 @@
 </div>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=1f774850">
-  <img alt="3600 contributions in the last year" src="out/hero-light.svg?v=2a3be8cb">
+  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=033dc50c">
+  <img alt="3601 contributions in the last year" src="out/hero-light.svg?v=d53f876e">
 </picture>
 
 <p align="center"><a href="https://forze.in">forze.in</a> &nbsp;·&nbsp; <a href="https://linkedin.com/in/arhambegani">linkedin</a></p>
@@ -83,6 +83,7 @@ Historical landings, manually verified against upstream commits. These receipts 
 
 | Project | Contribution | Status |
 | --- | --- | --- |
+| [cascadeflow](https://github.com/lemony-ai/cascadeflow) | [fix: replace retired Haiku drafters in domain presets · #212](https://github.com/lemony-ai/cascadeflow/pull/212) | Open |
 | [awesome-ai-apps](https://github.com/Arindam200/awesome-ai-apps) | [feat: add A2A collaboration example with Agno and LangGraph · #368](https://github.com/Arindam200/awesome-ai-apps/pull/368) | Open |
 | [pyrefly](https://github.com/pyrefly-org/pyrefly) | [Semantic tokens quoted annotations · #5801](https://github.com/pyrefly-org/pyrefly/pull/5801) | Open |
 | [napari](https://github.com/napari/napari) | [Display channel-first RGB images as a single layer · #9945](https://github.com/napari/napari/pull/9945) | Open |
@@ -126,13 +127,13 @@ Historical landings, manually verified against upstream commits. These receipts 
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/stats-dark.svg?v=06390c16">
-  <img alt="language and repository stats" src="out/stats-light.svg?v=1c24a19e">
+  <source media="(prefers-color-scheme: dark)" srcset="out/stats-dark.svg?v=2b21d52f">
+  <img alt="language and repository stats" src="out/stats-light.svg?v=ab3830ae">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/heatmap-dark.svg?v=84aad5c9">
-  <img alt="156 active days in the last year" src="out/heatmap-light.svg?v=f49d75c9">
+  <source media="(prefers-color-scheme: dark)" srcset="out/heatmap-dark.svg?v=3b3b1d5d">
+  <img alt="157 active days in the last year" src="out/heatmap-light.svg?v=206ce576">
 </picture>
 
 <picture>
