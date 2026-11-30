@@ -10,8 +10,8 @@
 </div>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=033dc50c">
-  <img alt="3601 contributions in the last year" src="out/hero-light.svg?v=d53f876e">
+  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=e4bfdc88">
+  <img alt="3602 contributions in the last year" src="out/hero-light.svg?v=b31b49d5">
 </picture>
 
 <p align="center"><a href="https://forze.in">forze.in</a> &nbsp;·&nbsp; <a href="https://linkedin.com/in/arhambegani">linkedin</a></p>
@@ -59,6 +59,7 @@ Contributions to public projects outside my own account, refreshed daily from Gi
 
 | Project | Contribution | Status |
 | --- | --- | --- |
+| [bokeh](https://github.com/bokeh/bokeh) | [Accept categorical coordinates in glyph type hints · #15810](https://github.com/bokeh/bokeh/pull/15810) | Merged · 2026-11-29 |
 | [recharts](https://github.com/recharts/recharts) | [refactor(types): remove non-null assertions from matchBy.ts · #8255](https://github.com/recharts/recharts/pull/8255) | Merged · 2026-11-27 |
 | [petl](https://github.com/petl-developers/petl) | [Allow configuring the temporary directory for sorts and fromdicts · #838](https://github.com/petl-developers/petl/pull/838) | Merged · 2026-11-23 |
 | [xarray](https://github.com/pydata/xarray) | [Preserve Matplotlib grid settings in pcolormesh · #11923](https://github.com/pydata/xarray/pull/11923) | Merged · 2026-11-21 |
@@ -88,7 +89,6 @@ Historical landings, manually verified against upstream commits. These receipts 
 | [pyrefly](https://github.com/pyrefly-org/pyrefly) | [Semantic tokens quoted annotations · #5801](https://github.com/pyrefly-org/pyrefly/pull/5801) | Open |
 | [napari](https://github.com/napari/napari) | [Display channel-first RGB images as a single layer · #9945](https://github.com/napari/napari/pull/9945) | Open |
 | [prettier](https://github.com/prettier/prettier) | [Fix unstable comments before generic function type parameters · #20374](https://github.com/prettier/prettier/pull/20374) | Open |
-| [bokeh](https://github.com/bokeh/bokeh) | [Accept categorical coordinates in glyph type hints · #15810](https://github.com/bokeh/bokeh/pull/15810) | Open |
 | [mne-python](https://github.com/mne-tools/mne-python) | [Align complex Welch coefficient scaling with multitaper · #14574](https://github.com/mne-tools/mne-python/pull/14574) | Open |
 | [oxc](https://github.com/oxc-project/oxc) | [feat(linter): add \`node/require-child-process-timeout\` rule · #28926](https://github.com/oxc-project/oxc/pull/28926) | Open |
 | [github-mcp-server](https://github.com/github/github-mcp-server) | [feat: Support choosing the merge commit author email · #3852](https://github.com/github/github-mcp-server/pull/3852) | Open |
@@ -127,13 +127,13 @@ Historical landings, manually verified against upstream commits. These receipts 
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/stats-dark.svg?v=2b21d52f">
-  <img alt="language and repository stats" src="out/stats-light.svg?v=ab3830ae">
+  <source media="(prefers-color-scheme: dark)" srcset="out/stats-dark.svg?v=432c6125">
+  <img alt="language and repository stats" src="out/stats-light.svg?v=a77ff2ee">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/heatmap-dark.svg?v=3b3b1d5d">
-  <img alt="157 active days in the last year" src="out/heatmap-light.svg?v=206ce576">
+  <source media="(prefers-color-scheme: dark)" srcset="out/heatmap-dark.svg?v=35df8c60">
+  <img alt="158 active days in the last year" src="out/heatmap-light.svg?v=d1c2db7a">
 </picture>
 
 <picture>
