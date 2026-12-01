@@ -10,8 +10,8 @@
 </div>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=1113fb37">
-  <img alt="3602 contributions in the last year" src="out/hero-light.svg?v=907f0fa4">
+  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=6fa3d081">
+  <img alt="3606 contributions in the last year" src="out/hero-light.svg?v=c0e97a1a">
 </picture>
 
 <p align="center"><a href="https://forze.in">forze.in</a> &nbsp;·&nbsp; <a href="https://linkedin.com/in/arhambegani">linkedin</a></p>
@@ -85,14 +85,16 @@ Historical landings, manually verified against upstream commits. These receipts 
 
 | Project | Contribution | Status |
 | --- | --- | --- |
-| [napari](https://github.com/napari/napari) | [Display channel-first RGB images as a single layer · #9945](https://github.com/napari/napari/pull/9945) | Open |
 | [iggy](https://github.com/apache/iggy) | [feat(node): expose client lifecycle events through on and once · #4552](https://github.com/apache/iggy/pull/4552) | Open |
+| [bokeh](https://github.com/bokeh/bokeh) | [Test that DatePicker displays model value changes · #15903](https://github.com/bokeh/bokeh/pull/15903) | Open |
+| [cascadeflow](https://github.com/lemony-ai/cascadeflow) | [fix: compute median streaming confidence for even token counts · #214](https://github.com/lemony-ai/cascadeflow/pull/214) | Open |
+| [github-mcp-server](https://github.com/github/github-mcp-server) | [feat: Support choosing the merge commit author email · #3852](https://github.com/github/github-mcp-server/pull/3852) | Open |
+| [napari](https://github.com/napari/napari) | [Display channel-first RGB images as a single layer · #9945](https://github.com/napari/napari/pull/9945) | Open |
 | [cascadeflow](https://github.com/lemony-ai/cascadeflow) | [fix: replace retired Haiku drafters in domain presets · #212](https://github.com/lemony-ai/cascadeflow/pull/212) | Open |
 | [pyrefly](https://github.com/pyrefly-org/pyrefly) | [Semantic tokens quoted annotations · #5801](https://github.com/pyrefly-org/pyrefly/pull/5801) | Open |
 | [prettier](https://github.com/prettier/prettier) | [Fix unstable comments before generic function type parameters · #20374](https://github.com/prettier/prettier/pull/20374) | Open |
 | [mne-python](https://github.com/mne-tools/mne-python) | [Align complex Welch coefficient scaling with multitaper · #14574](https://github.com/mne-tools/mne-python/pull/14574) | Open |
 | [oxc](https://github.com/oxc-project/oxc) | [feat(linter): add \`node/require-child-process-timeout\` rule · #28926](https://github.com/oxc-project/oxc/pull/28926) | Open |
-| [github-mcp-server](https://github.com/github/github-mcp-server) | [feat: Support choosing the merge commit author email · #3852](https://github.com/github/github-mcp-server/pull/3852) | Open |
 | [deno](https://github.com/denoland/deno) | [fix(ext/http): honor Connection: close in HTTP/1 responses · #37067](https://github.com/denoland/deno/pull/37067) | Open |
 | [excalidraw](https://github.com/excalidraw/excalidraw) | [fix(app): show recovery instructions when the editor cannot load · #12668](https://github.com/excalidraw/excalidraw/pull/12668) | Open |
 | [pygments](https://github.com/pygments/pygments) | [Recognize regular expression literals in the Vala lexer · #3497](https://github.com/pygments/pygments/pull/3497) | Open |
@@ -127,13 +129,13 @@ Historical landings, manually verified against upstream commits. These receipts 
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/stats-dark.svg?v=71962049">
-  <img alt="language and repository stats" src="out/stats-light.svg?v=cefc402b">
+  <source media="(prefers-color-scheme: dark)" srcset="out/stats-dark.svg?v=953f9ef4">
+  <img alt="language and repository stats" src="out/stats-light.svg?v=0af68f5d">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/heatmap-dark.svg?v=29713451">
-  <img alt="158 active days in the last year" src="out/heatmap-light.svg?v=91d0a73d">
+  <source media="(prefers-color-scheme: dark)" srcset="out/heatmap-dark.svg?v=276ede20">
+  <img alt="159 active days in the last year" src="out/heatmap-light.svg?v=e848fd5d">
 </picture>
 
 <picture>
