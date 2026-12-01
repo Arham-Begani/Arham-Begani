@@ -86,7 +86,7 @@ def contributions(prs: list[PullRequest], login: str) -> str:
 
     parts = ["Contributions to public projects outside my own account, refreshed daily from GitHub."]
     if merged:
-        parts.extend(["**Merged**", table(merged)])
+        parts.extend([f"**Merged upstream PRs · {len(merged)}**", table(merged)])
     if imported:
         parts.extend(["**Landed through upstream import**",
                       "Historical landings, manually verified against upstream commits. These receipts are not rechecked daily. GitHub records the PRs as closed rather than merged.",

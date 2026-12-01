@@ -61,7 +61,7 @@ class ContributionTests(unittest.TestCase):
             PullRequest("meta/pyrefly", 5243, "Imported fix", "https://github.com/meta/pyrefly/pull/5243", "CLOSED"),
         ]
         result = contributions(prs, "Arham-Begani")
-        self.assertIn("**Merged**", result)
+        self.assertIn("**Merged upstream PRs · 1**", result)
         self.assertIn("Merged · 2026-10-17", result)
         self.assertIn("| Open |", result)
         self.assertIn("| Draft |", result)
