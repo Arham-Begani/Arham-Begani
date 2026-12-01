@@ -10,8 +10,8 @@
 </div>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=e4bfdc88">
-  <img alt="3602 contributions in the last year" src="out/hero-light.svg?v=b31b49d5">
+  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=1113fb37">
+  <img alt="3602 contributions in the last year" src="out/hero-light.svg?v=907f0fa4">
 </picture>
 
 <p align="center"><a href="https://forze.in">forze.in</a> &nbsp;·&nbsp; <a href="https://linkedin.com/in/arhambegani">linkedin</a></p>
@@ -132,8 +132,8 @@ Historical landings, manually verified against upstream commits. These receipts 
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/heatmap-dark.svg?v=35df8c60">
-  <img alt="158 active days in the last year" src="out/heatmap-light.svg?v=d1c2db7a">
+  <source media="(prefers-color-scheme: dark)" srcset="out/heatmap-dark.svg?v=29713451">
+  <img alt="158 active days in the last year" src="out/heatmap-light.svg?v=91d0a73d">
 </picture>
 
 <picture>
