@@ -5,10 +5,10 @@ import os
 from pathlib import Path
 import subprocess
 
-BASE = '94f849aad16871a141bf467237064bd22ac7bdd7'
-HEAD = 'e1b004fb9f34f881cb0b752287d818ffd86bed5d'
-TREE = 'c1463c68c250051e2a31926fa844e9374487377d'
-BUNDLE_SHA256 = 'c4150b9fb5c77977575ff2feb3d2d0b10c9cd00e6c2b7009095411ea1dab5682'
+BASE = '43204d9e992819b2632e30f555011ba77452293b'
+HEAD = '842b358f308b181d43f335795d174c265dc58888'
+TREE = '4d26187dfd79ef29c6e8a532fbf8b327c2f1f8d5'
+BUNDLE_SHA256 = '7db21cdbb49eb0bfc04e82577102845ccb5b10ae053960cb7f8dc4327dd2b669'
 root = Path(os.environ['GITHUB_WORKSPACE'])
 bundle = root / '.github/validation/iggy-4552.bundle'
 assert hashlib.sha256(bundle.read_bytes()).hexdigest() == BUNDLE_SHA256
@@ -20,7 +20,7 @@ git('remote', 'add', 'origin', 'https://github.com/apache/iggy.git')
 git('fetch', '--depth=1', '--no-tags', 'origin', BASE)
 git('checkout', '--detach', BASE)
 git('bundle', 'verify', str(bundle))
-git('fetch', str(bundle), 'refs/heads/sdk-validation-dec01')
+git('fetch', str(bundle), 'refs/heads/sdk-validation-dec02-842b358f3')
 git('checkout', '--detach', HEAD)
 assert git('rev-parse', 'HEAD') == HEAD
 assert git('rev-parse', 'HEAD^{tree}') == TREE

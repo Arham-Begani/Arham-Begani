@@ -64,12 +64,12 @@ jobs:
       - name: Run all applicable unmodified prek hooks
         id: hooks
         if: matrix.node == '24'
-        run: prek run --from-ref 94f849aad16871a141bf467237064bd22ac7bdd7 --to-ref HEAD 2>&1 | tee "$RUNNER_TEMP/iggy-results/prek.log"
+        run: prek run --from-ref 43204d9e992819b2632e30f555011ba77452293b --to-ref HEAD 2>&1 | tee "$RUNNER_TEMP/iggy-results/prek.log"
       - name: Verify hooks did not change tested source
         if: always()
         run: |
-          test "$(git rev-parse HEAD)" = e1b004fb9f34f881cb0b752287d818ffd86bed5d
-          test "$(git rev-parse HEAD^{tree})" = c1463c68c250051e2a31926fa844e9374487377d
+          test "$(git rev-parse HEAD)" = 842b358f308b181d43f335795d174c265dc58888
+          test "$(git rev-parse HEAD^{tree})" = 4d26187dfd79ef29c6e8a532fbf8b327c2f1f8d5
           test -z "$(git status --porcelain)"
           git diff --exit-code HEAD
           git diff HEAD --check
@@ -87,8 +87,8 @@ jobs:
       - name: Verify final tested source
         if: always()
         run: |
-          test "$(git rev-parse HEAD)" = e1b004fb9f34f881cb0b752287d818ffd86bed5d
-          test "$(git rev-parse HEAD^{tree})" = c1463c68c250051e2a31926fa844e9374487377d
+          test "$(git rev-parse HEAD)" = 842b358f308b181d43f335795d174c265dc58888
+          test "$(git rev-parse HEAD^{tree})" = 4d26187dfd79ef29c6e8a532fbf8b327c2f1f8d5
           git diff --exit-code HEAD
           test -z "$(git status --porcelain)"
       - name: Save actual validation results
