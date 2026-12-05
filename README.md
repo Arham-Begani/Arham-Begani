@@ -10,8 +10,8 @@
 </div>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=2e962930">
-  <img alt="3615 contributions in the last year" src="out/hero-light.svg?v=dc549afb">
+  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=069c1151">
+  <img alt="3621 contributions in the last year" src="out/hero-light.svg?v=734b25de">
 </picture>
 
 <p align="center"><a href="https://forze.in">forze.in</a> &nbsp;·&nbsp; <a href="https://linkedin.com/in/arhambegani">linkedin</a></p>
@@ -55,10 +55,13 @@ The editor side of Forze.
 
 Contributions to public projects outside my own account, refreshed daily from GitHub.
 
-**Merged upstream PRs · 13**
+**Merged upstream PRs · 16**
 
 | Project | Contribution | Status |
 | --- | --- | --- |
+| [recharts](https://github.com/recharts/recharts) | [fix(JavascriptAnimate): skip the redundant state update when isActive is false · #8448](https://github.com/recharts/recharts/pull/8448) | Merged · 2026-12-05 |
+| [recharts](https://github.com/recharts/recharts) | [refactor(types): remove non-null assertions from easing.ts · #8447](https://github.com/recharts/recharts/pull/8447) | Merged · 2026-12-04 |
+| [recharts](https://github.com/recharts/recharts) | [refactor(types): remove non-null assertions from createCategoricalInverse.ts · #8446](https://github.com/recharts/recharts/pull/8446) | Merged · 2026-12-04 |
 | [awesome-ai-apps](https://github.com/Arindam200/awesome-ai-apps) | [feat: add A2A collaboration example with Agno and LangGraph · #368](https://github.com/Arindam200/awesome-ai-apps/pull/368) | Merged · 2026-12-01 |
 | [bokeh](https://github.com/bokeh/bokeh) | [Accept categorical coordinates in glyph type hints · #15810](https://github.com/bokeh/bokeh/pull/15810) | Merged · 2026-11-29 |
 | [recharts](https://github.com/recharts/recharts) | [refactor(types): remove non-null assertions from matchBy.ts · #8255](https://github.com/recharts/recharts/pull/8255) | Merged · 2026-11-27 |
@@ -129,13 +132,13 @@ Historical landings, manually verified against upstream commits. These receipts 
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/stats-dark.svg?v=661cbc84">
-  <img alt="language and repository stats" src="out/stats-light.svg?v=1267b1c0">
+  <source media="(prefers-color-scheme: dark)" srcset="out/stats-dark.svg?v=ddd2c189">
+  <img alt="language and repository stats" src="out/stats-light.svg?v=0effb120">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/heatmap-dark.svg?v=e2d73f66">
-  <img alt="161 active days in the last year" src="out/heatmap-light.svg?v=897a591b">
+  <source media="(prefers-color-scheme: dark)" srcset="out/heatmap-dark.svg?v=91e7b379">
+  <img alt="162 active days in the last year" src="out/heatmap-light.svg?v=f939619a">
 </picture>
 
 <picture>
