@@ -10,8 +10,8 @@
 </div>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=069c1151">
-  <img alt="3621 contributions in the last year" src="out/hero-light.svg?v=734b25de">
+  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=913b1894">
+  <img alt="3623 contributions in the last year" src="out/hero-light.svg?v=04f23890">
 </picture>
 
 <p align="center"><a href="https://forze.in">forze.in</a> &nbsp;·&nbsp; <a href="https://linkedin.com/in/arhambegani">linkedin</a></p>
@@ -88,6 +88,9 @@ Historical landings, manually verified against upstream commits. These receipts 
 
 | Project | Contribution | Status |
 | --- | --- | --- |
+| [mne-python](https://github.com/mne-tools/mne-python) | [Align complex Welch coefficient scaling with multitaper · #14574](https://github.com/mne-tools/mne-python/pull/14574) | Open |
+| [recharts](https://github.com/recharts/recharts) | [fix(Text): do not put a space before the truncation ellipsis · #8471](https://github.com/recharts/recharts/pull/8471) | Open |
+| [recharts](https://github.com/recharts/recharts) | [fix(Text): measure text in px when fontSize is a unitless number · #8470](https://github.com/recharts/recharts/pull/8470) | Open |
 | [iggy](https://github.com/apache/iggy) | [feat(node): expose client lifecycle events through on and once · #4552](https://github.com/apache/iggy/pull/4552) | Open |
 | [bokeh](https://github.com/bokeh/bokeh) | [Test that DatePicker displays model value changes · #15903](https://github.com/bokeh/bokeh/pull/15903) | Open |
 | [cascadeflow](https://github.com/lemony-ai/cascadeflow) | [fix: compute median streaming confidence for even token counts · #214](https://github.com/lemony-ai/cascadeflow/pull/214) | Open |
@@ -96,7 +99,6 @@ Historical landings, manually verified against upstream commits. These receipts 
 | [cascadeflow](https://github.com/lemony-ai/cascadeflow) | [fix: replace retired Haiku drafters in domain presets · #212](https://github.com/lemony-ai/cascadeflow/pull/212) | Open |
 | [pyrefly](https://github.com/pyrefly-org/pyrefly) | [Semantic tokens quoted annotations · #5801](https://github.com/pyrefly-org/pyrefly/pull/5801) | Open |
 | [prettier](https://github.com/prettier/prettier) | [Fix unstable comments before generic function type parameters · #20374](https://github.com/prettier/prettier/pull/20374) | Open |
-| [mne-python](https://github.com/mne-tools/mne-python) | [Align complex Welch coefficient scaling with multitaper · #14574](https://github.com/mne-tools/mne-python/pull/14574) | Open |
 | [oxc](https://github.com/oxc-project/oxc) | [feat(linter): add \`node/require-child-process-timeout\` rule · #28926](https://github.com/oxc-project/oxc/pull/28926) | Open |
 | [deno](https://github.com/denoland/deno) | [fix(ext/http): honor Connection: close in HTTP/1 responses · #37067](https://github.com/denoland/deno/pull/37067) | Open |
 | [excalidraw](https://github.com/excalidraw/excalidraw) | [fix(app): show recovery instructions when the editor cannot load · #12668](https://github.com/excalidraw/excalidraw/pull/12668) | Open |
@@ -132,13 +134,13 @@ Historical landings, manually verified against upstream commits. These receipts 
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/stats-dark.svg?v=ddd2c189">
-  <img alt="language and repository stats" src="out/stats-light.svg?v=0effb120">
+  <source media="(prefers-color-scheme: dark)" srcset="out/stats-dark.svg?v=afcae959">
+  <img alt="language and repository stats" src="out/stats-light.svg?v=9a3c9b24">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/heatmap-dark.svg?v=91e7b379">
-  <img alt="162 active days in the last year" src="out/heatmap-light.svg?v=f939619a">
+  <source media="(prefers-color-scheme: dark)" srcset="out/heatmap-dark.svg?v=b5e6f8b1">
+  <img alt="163 active days in the last year" src="out/heatmap-light.svg?v=62280c32">
 </picture>
 
 <picture>
