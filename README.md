@@ -10,8 +10,8 @@
 </div>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=913b1894">
-  <img alt="3623 contributions in the last year" src="out/hero-light.svg?v=04f23890">
+  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=87f883db">
+  <img alt="3624 contributions in the last year" src="out/hero-light.svg?v=1507628b">
 </picture>
 
 <p align="center"><a href="https://forze.in">forze.in</a> &nbsp;·&nbsp; <a href="https://linkedin.com/in/arhambegani">linkedin</a></p>
@@ -55,10 +55,11 @@ The editor side of Forze.
 
 Contributions to public projects outside my own account, refreshed daily from GitHub.
 
-**Merged upstream PRs · 16**
+**Merged upstream PRs · 17**
 
 | Project | Contribution | Status |
 | --- | --- | --- |
+| [bokeh](https://github.com/bokeh/bokeh) | [Test that DatePicker displays model value changes · #15903](https://github.com/bokeh/bokeh/pull/15903) | Merged · 2026-12-07 |
 | [recharts](https://github.com/recharts/recharts) | [fix(JavascriptAnimate): skip the redundant state update when isActive is false · #8448](https://github.com/recharts/recharts/pull/8448) | Merged · 2026-12-05 |
 | [recharts](https://github.com/recharts/recharts) | [refactor(types): remove non-null assertions from easing.ts · #8447](https://github.com/recharts/recharts/pull/8447) | Merged · 2026-12-04 |
 | [recharts](https://github.com/recharts/recharts) | [refactor(types): remove non-null assertions from createCategoricalInverse.ts · #8446](https://github.com/recharts/recharts/pull/8446) | Merged · 2026-12-04 |
@@ -92,7 +93,6 @@ Historical landings, manually verified against upstream commits. These receipts 
 | [recharts](https://github.com/recharts/recharts) | [fix(Text): do not put a space before the truncation ellipsis · #8471](https://github.com/recharts/recharts/pull/8471) | Open |
 | [recharts](https://github.com/recharts/recharts) | [fix(Text): measure text in px when fontSize is a unitless number · #8470](https://github.com/recharts/recharts/pull/8470) | Open |
 | [iggy](https://github.com/apache/iggy) | [feat(node): expose client lifecycle events through on and once · #4552](https://github.com/apache/iggy/pull/4552) | Open |
-| [bokeh](https://github.com/bokeh/bokeh) | [Test that DatePicker displays model value changes · #15903](https://github.com/bokeh/bokeh/pull/15903) | Open |
 | [cascadeflow](https://github.com/lemony-ai/cascadeflow) | [fix: compute median streaming confidence for even token counts · #214](https://github.com/lemony-ai/cascadeflow/pull/214) | Open |
 | [github-mcp-server](https://github.com/github/github-mcp-server) | [feat: Support choosing the merge commit author email · #3852](https://github.com/github/github-mcp-server/pull/3852) | Open |
 | [napari](https://github.com/napari/napari) | [Display channel-first RGB images as a single layer · #9945](https://github.com/napari/napari/pull/9945) | Open |
@@ -134,13 +134,13 @@ Historical landings, manually verified against upstream commits. These receipts 
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/stats-dark.svg?v=afcae959">
-  <img alt="language and repository stats" src="out/stats-light.svg?v=9a3c9b24">
+  <source media="(prefers-color-scheme: dark)" srcset="out/stats-dark.svg?v=bc5b7de4">
+  <img alt="language and repository stats" src="out/stats-light.svg?v=1ce53a65">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/heatmap-dark.svg?v=b5e6f8b1">
-  <img alt="163 active days in the last year" src="out/heatmap-light.svg?v=62280c32">
+  <source media="(prefers-color-scheme: dark)" srcset="out/heatmap-dark.svg?v=a8dd5854">
+  <img alt="164 active days in the last year" src="out/heatmap-light.svg?v=50daa9fa">
 </picture>
 
 <picture>
