@@ -10,8 +10,8 @@
 </div>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=87f883db">
-  <img alt="3624 contributions in the last year" src="out/hero-light.svg?v=1507628b">
+  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=024c46df">
+  <img alt="3625 contributions in the last year" src="out/hero-light.svg?v=6492fb54">
 </picture>
 
 <p align="center"><a href="https://forze.in">forze.in</a> &nbsp;·&nbsp; <a href="https://linkedin.com/in/arhambegani">linkedin</a></p>
@@ -89,6 +89,7 @@ Historical landings, manually verified against upstream commits. These receipts 
 
 | Project | Contribution | Status |
 | --- | --- | --- |
+| [bokeh](https://github.com/bokeh/bokeh) | [Add a TextInput caret regression test · #15984](https://github.com/bokeh/bokeh/pull/15984) | Open |
 | [mne-python](https://github.com/mne-tools/mne-python) | [Align complex Welch coefficient scaling with multitaper · #14574](https://github.com/mne-tools/mne-python/pull/14574) | Open |
 | [recharts](https://github.com/recharts/recharts) | [fix(Text): do not put a space before the truncation ellipsis · #8471](https://github.com/recharts/recharts/pull/8471) | Open |
 | [recharts](https://github.com/recharts/recharts) | [fix(Text): measure text in px when fontSize is a unitless number · #8470](https://github.com/recharts/recharts/pull/8470) | Open |
@@ -134,13 +135,13 @@ Historical landings, manually verified against upstream commits. These receipts 
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/stats-dark.svg?v=bc5b7de4">
-  <img alt="language and repository stats" src="out/stats-light.svg?v=1ce53a65">
+  <source media="(prefers-color-scheme: dark)" srcset="out/stats-dark.svg?v=5574d79d">
+  <img alt="language and repository stats" src="out/stats-light.svg?v=00c4308f">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/heatmap-dark.svg?v=a8dd5854">
-  <img alt="164 active days in the last year" src="out/heatmap-light.svg?v=50daa9fa">
+  <source media="(prefers-color-scheme: dark)" srcset="out/heatmap-dark.svg?v=5d3146b1">
+  <img alt="165 active days in the last year" src="out/heatmap-light.svg?v=ae8b4e51">
 </picture>
 
 <picture>
