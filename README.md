@@ -10,8 +10,8 @@
 </div>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=024c46df">
-  <img alt="3625 contributions in the last year" src="out/hero-light.svg?v=6492fb54">
+  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=1f11e753">
+  <img alt="3627 contributions in the last year" src="out/hero-light.svg?v=8a11057f">
 </picture>
 
 <p align="center"><a href="https://forze.in">forze.in</a> &nbsp;·&nbsp; <a href="https://linkedin.com/in/arhambegani">linkedin</a></p>
@@ -89,13 +89,14 @@ Historical landings, manually verified against upstream commits. These receipts 
 
 | Project | Contribution | Status |
 | --- | --- | --- |
+| [recharts](https://github.com/recharts/recharts) | [fix(Text): measure text in px when fontSize is a unitless number · #8470](https://github.com/recharts/recharts/pull/8470) | Open |
+| [recharts](https://github.com/recharts/recharts) | [fix(Text): do not put a space before the truncation ellipsis · #8471](https://github.com/recharts/recharts/pull/8471) | Open |
+| [bokeh](https://github.com/bokeh/bokeh) | [Fix ContourColorBar orientation changes after rendering · #15987](https://github.com/bokeh/bokeh/pull/15987) | Open |
+| [iggy](https://github.com/apache/iggy) | [feat(node): expose client lifecycle events through on and once · #4552](https://github.com/apache/iggy/pull/4552) | Open |
+| [github-mcp-server](https://github.com/github/github-mcp-server) | [feat: Support choosing the merge commit author email · #3852](https://github.com/github/github-mcp-server/pull/3852) | Open |
 | [bokeh](https://github.com/bokeh/bokeh) | [Add a TextInput caret regression test · #15984](https://github.com/bokeh/bokeh/pull/15984) | Open |
 | [mne-python](https://github.com/mne-tools/mne-python) | [Align complex Welch coefficient scaling with multitaper · #14574](https://github.com/mne-tools/mne-python/pull/14574) | Open |
-| [recharts](https://github.com/recharts/recharts) | [fix(Text): do not put a space before the truncation ellipsis · #8471](https://github.com/recharts/recharts/pull/8471) | Open |
-| [recharts](https://github.com/recharts/recharts) | [fix(Text): measure text in px when fontSize is a unitless number · #8470](https://github.com/recharts/recharts/pull/8470) | Open |
-| [iggy](https://github.com/apache/iggy) | [feat(node): expose client lifecycle events through on and once · #4552](https://github.com/apache/iggy/pull/4552) | Open |
 | [cascadeflow](https://github.com/lemony-ai/cascadeflow) | [fix: compute median streaming confidence for even token counts · #214](https://github.com/lemony-ai/cascadeflow/pull/214) | Open |
-| [github-mcp-server](https://github.com/github/github-mcp-server) | [feat: Support choosing the merge commit author email · #3852](https://github.com/github/github-mcp-server/pull/3852) | Open |
 | [napari](https://github.com/napari/napari) | [Display channel-first RGB images as a single layer · #9945](https://github.com/napari/napari/pull/9945) | Open |
 | [cascadeflow](https://github.com/lemony-ai/cascadeflow) | [fix: replace retired Haiku drafters in domain presets · #212](https://github.com/lemony-ai/cascadeflow/pull/212) | Open |
 | [pyrefly](https://github.com/pyrefly-org/pyrefly) | [Semantic tokens quoted annotations · #5801](https://github.com/pyrefly-org/pyrefly/pull/5801) | Open |
@@ -135,13 +136,13 @@ Historical landings, manually verified against upstream commits. These receipts 
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/stats-dark.svg?v=5574d79d">
-  <img alt="language and repository stats" src="out/stats-light.svg?v=00c4308f">
+  <source media="(prefers-color-scheme: dark)" srcset="out/stats-dark.svg?v=17dd1423">
+  <img alt="language and repository stats" src="out/stats-light.svg?v=5e2aee80">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/heatmap-dark.svg?v=5d3146b1">
-  <img alt="165 active days in the last year" src="out/heatmap-light.svg?v=ae8b4e51">
+  <source media="(prefers-color-scheme: dark)" srcset="out/heatmap-dark.svg?v=912f43ee">
+  <img alt="166 active days in the last year" src="out/heatmap-light.svg?v=a9c7fc9f">
 </picture>
 
 <picture>
