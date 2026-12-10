@@ -10,8 +10,8 @@
 </div>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=1f11e753">
-  <img alt="3627 contributions in the last year" src="out/hero-light.svg?v=8a11057f">
+  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=eea2d7b7">
+  <img alt="3628 contributions in the last year" src="out/hero-light.svg?v=4edd9086">
 </picture>
 
 <p align="center"><a href="https://forze.in">forze.in</a> &nbsp;·&nbsp; <a href="https://linkedin.com/in/arhambegani">linkedin</a></p>
@@ -89,13 +89,14 @@ Historical landings, manually verified against upstream commits. These receipts 
 
 | Project | Contribution | Status |
 | --- | --- | --- |
+| [excalidraw](https://github.com/excalidraw/excalidraw) | [fix(app): show recovery instructions when the editor cannot load · #12668](https://github.com/excalidraw/excalidraw/pull/12668) | Open |
 | [recharts](https://github.com/recharts/recharts) | [fix(Text): measure text in px when fontSize is a unitless number · #8470](https://github.com/recharts/recharts/pull/8470) | Open |
+| [bokeh](https://github.com/bokeh/bokeh) | [Add a TextInput caret regression test · #15984](https://github.com/bokeh/bokeh/pull/15984) | Open |
+| [mne-python](https://github.com/mne-tools/mne-python) | [Align complex Welch coefficient scaling with multitaper · #14574](https://github.com/mne-tools/mne-python/pull/14574) | Open |
 | [recharts](https://github.com/recharts/recharts) | [fix(Text): do not put a space before the truncation ellipsis · #8471](https://github.com/recharts/recharts/pull/8471) | Open |
 | [bokeh](https://github.com/bokeh/bokeh) | [Fix ContourColorBar orientation changes after rendering · #15987](https://github.com/bokeh/bokeh/pull/15987) | Open |
 | [iggy](https://github.com/apache/iggy) | [feat(node): expose client lifecycle events through on and once · #4552](https://github.com/apache/iggy/pull/4552) | Open |
 | [github-mcp-server](https://github.com/github/github-mcp-server) | [feat: Support choosing the merge commit author email · #3852](https://github.com/github/github-mcp-server/pull/3852) | Open |
-| [bokeh](https://github.com/bokeh/bokeh) | [Add a TextInput caret regression test · #15984](https://github.com/bokeh/bokeh/pull/15984) | Open |
-| [mne-python](https://github.com/mne-tools/mne-python) | [Align complex Welch coefficient scaling with multitaper · #14574](https://github.com/mne-tools/mne-python/pull/14574) | Open |
 | [cascadeflow](https://github.com/lemony-ai/cascadeflow) | [fix: compute median streaming confidence for even token counts · #214](https://github.com/lemony-ai/cascadeflow/pull/214) | Open |
 | [napari](https://github.com/napari/napari) | [Display channel-first RGB images as a single layer · #9945](https://github.com/napari/napari/pull/9945) | Open |
 | [cascadeflow](https://github.com/lemony-ai/cascadeflow) | [fix: replace retired Haiku drafters in domain presets · #212](https://github.com/lemony-ai/cascadeflow/pull/212) | Open |
@@ -103,7 +104,6 @@ Historical landings, manually verified against upstream commits. These receipts 
 | [prettier](https://github.com/prettier/prettier) | [Fix unstable comments before generic function type parameters · #20374](https://github.com/prettier/prettier/pull/20374) | Open |
 | [oxc](https://github.com/oxc-project/oxc) | [feat(linter): add \`node/require-child-process-timeout\` rule · #28926](https://github.com/oxc-project/oxc/pull/28926) | Open |
 | [deno](https://github.com/denoland/deno) | [fix(ext/http): honor Connection: close in HTTP/1 responses · #37067](https://github.com/denoland/deno/pull/37067) | Open |
-| [excalidraw](https://github.com/excalidraw/excalidraw) | [fix(app): show recovery instructions when the editor cannot load · #12668](https://github.com/excalidraw/excalidraw/pull/12668) | Open |
 | [pygments](https://github.com/pygments/pygments) | [Recognize regular expression literals in the Vala lexer · #3497](https://github.com/pygments/pygments/pull/3497) | Open |
 | [xarray](https://github.com/pydata/xarray) | [Document map\_over\_datasets callback outputs · #11931](https://github.com/pydata/xarray/pull/11931) | Open |
 | [agent-control-standard](https://github.com/GenAI-Security-Project/agent-control-standard) | [refimpl: add first-stage Rust AGT Guardian · #187](https://github.com/GenAI-Security-Project/agent-control-standard/pull/187) | Open |
@@ -136,13 +136,13 @@ Historical landings, manually verified against upstream commits. These receipts 
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/stats-dark.svg?v=17dd1423">
-  <img alt="language and repository stats" src="out/stats-light.svg?v=5e2aee80">
+  <source media="(prefers-color-scheme: dark)" srcset="out/stats-dark.svg?v=7330cf88">
+  <img alt="language and repository stats" src="out/stats-light.svg?v=a2b67a58">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/heatmap-dark.svg?v=912f43ee">
-  <img alt="166 active days in the last year" src="out/heatmap-light.svg?v=a9c7fc9f">
+  <source media="(prefers-color-scheme: dark)" srcset="out/heatmap-dark.svg?v=c15910c0">
+  <img alt="167 active days in the last year" src="out/heatmap-light.svg?v=7e97833e">
 </picture>
 
 <picture>
