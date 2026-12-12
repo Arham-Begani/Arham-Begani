@@ -10,8 +10,8 @@
 </div>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=21ee646b">
-  <img alt="3631 contributions in the last year" src="out/hero-light.svg?v=4eb0ea22">
+  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=5ab5a268">
+  <img alt="3635 contributions in the last year" src="out/hero-light.svg?v=0e059ac6">
 </picture>
 
 <p align="center"><a href="https://forze.in">forze.in</a> &nbsp;·&nbsp; <a href="https://linkedin.com/in/arhambegani">linkedin</a></p>
@@ -55,10 +55,11 @@ The editor side of Forze.
 
 Contributions to public projects outside my own account, refreshed daily from GitHub.
 
-**Merged upstream PRs · 18**
+**Merged upstream PRs · 19**
 
 | Project | Contribution | Status |
 | --- | --- | --- |
+| [pytest-env](https://github.com/pytest-dev/pytest-env) | [🐛 fix(config): ignore cycles through skipped templates · #379](https://github.com/pytest-dev/pytest-env/pull/379) | Merged · 2026-12-12 |
 | [bokeh](https://github.com/bokeh/bokeh) | [Add a TextInput caret regression test · #15984](https://github.com/bokeh/bokeh/pull/15984) | Merged · 2026-12-11 |
 | [bokeh](https://github.com/bokeh/bokeh) | [Test that DatePicker displays model value changes · #15903](https://github.com/bokeh/bokeh/pull/15903) | Merged · 2026-12-07 |
 | [recharts](https://github.com/recharts/recharts) | [fix(JavascriptAnimate): skip the redundant state update when isActive is false · #8448](https://github.com/recharts/recharts/pull/8448) | Merged · 2026-12-05 |
@@ -90,6 +91,8 @@ Historical landings, manually verified against upstream commits. These receipts 
 
 | Project | Contribution | Status |
 | --- | --- | --- |
+| [iggy](https://github.com/apache/iggy) | [feat(node): expose client lifecycle events through on and once · #4552](https://github.com/apache/iggy/pull/4552) | Open |
+| [petl](https://github.com/petl-developers/petl) | [Check installed wheel and sdist versions in packaging CI · #931](https://github.com/petl-developers/petl/pull/931) | Open |
 | [oxc](https://github.com/oxc-project/oxc) | [feat(linter): add \`node/require-child-process-timeout\` rule · #28926](https://github.com/oxc-project/oxc/pull/28926) | Open |
 | [std](https://github.com/denoland/std) | [fix(json): split top-level numbers on JSON whitespace · #7402](https://github.com/denoland/std/pull/7402) | Open |
 | [github-mcp-server](https://github.com/github/github-mcp-server) | [feat: Support choosing the merge commit author email · #3852](https://github.com/github/github-mcp-server/pull/3852) | Open |
@@ -99,7 +102,6 @@ Historical landings, manually verified against upstream commits. These receipts 
 | [mne-python](https://github.com/mne-tools/mne-python) | [Align complex Welch coefficient scaling with multitaper · #14574](https://github.com/mne-tools/mne-python/pull/14574) | Open |
 | [recharts](https://github.com/recharts/recharts) | [fix(Text): do not put a space before the truncation ellipsis · #8471](https://github.com/recharts/recharts/pull/8471) | Open |
 | [bokeh](https://github.com/bokeh/bokeh) | [Fix ContourColorBar orientation changes after rendering · #15987](https://github.com/bokeh/bokeh/pull/15987) | Open |
-| [iggy](https://github.com/apache/iggy) | [feat(node): expose client lifecycle events through on and once · #4552](https://github.com/apache/iggy/pull/4552) | Open |
 | [cascadeflow](https://github.com/lemony-ai/cascadeflow) | [fix: compute median streaming confidence for even token counts · #214](https://github.com/lemony-ai/cascadeflow/pull/214) | Open |
 | [napari](https://github.com/napari/napari) | [Display channel-first RGB images as a single layer · #9945](https://github.com/napari/napari/pull/9945) | Open |
 | [cascadeflow](https://github.com/lemony-ai/cascadeflow) | [fix: replace retired Haiku drafters in domain presets · #212](https://github.com/lemony-ai/cascadeflow/pull/212) | Open |
@@ -137,13 +139,13 @@ Historical landings, manually verified against upstream commits. These receipts 
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/stats-dark.svg?v=c9188183">
-  <img alt="language and repository stats" src="out/stats-light.svg?v=b5d87bf6">
+  <source media="(prefers-color-scheme: dark)" srcset="out/stats-dark.svg?v=eeec7366">
+  <img alt="language and repository stats" src="out/stats-light.svg?v=9fa3cb37">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/heatmap-dark.svg?v=fbc66dba">
-  <img alt="168 active days in the last year" src="out/heatmap-light.svg?v=0259c75a">
+  <source media="(prefers-color-scheme: dark)" srcset="out/heatmap-dark.svg?v=a65ccbb7">
+  <img alt="169 active days in the last year" src="out/heatmap-light.svg?v=d9ab9d8c">
 </picture>
 
 <picture>
