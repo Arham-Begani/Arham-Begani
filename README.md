@@ -10,8 +10,8 @@
 </div>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=5ab5a268">
-  <img alt="3635 contributions in the last year" src="out/hero-light.svg?v=0e059ac6">
+  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=6a8c6e53">
+  <img alt="3652 contributions in the last year" src="out/hero-light.svg?v=a9981afe">
 </picture>
 
 <p align="center"><a href="https://forze.in">forze.in</a> &nbsp;·&nbsp; <a href="https://linkedin.com/in/arhambegani">linkedin</a></p>
@@ -91,6 +91,12 @@ Historical landings, manually verified against upstream commits. These receipts 
 
 | Project | Contribution | Status |
 | --- | --- | --- |
+| [pygments](https://github.com/pygments/pygments) | [Go: recognize hexadecimal floating-point and imaginary literals · #3586](https://github.com/pygments/pygments/pull/3586) | Open |
+| [petl](https://github.com/petl-developers/petl) | [Reject out-of-range negative field indexes in search and searchcomplement · #936](https://github.com/petl-developers/petl/pull/936) | Open |
+| [pytest-env](https://github.com/pytest-dev/pytest-env) | [Reject non-string paths in native TOML env\_files lists · #381](https://github.com/pytest-dev/pytest-env/pull/381) | Open |
+| [pytest-timeout](https://github.com/pytest-dev/pytest-timeout) | [Reject non-finite test and session timeouts · #236](https://github.com/pytest-dev/pytest-timeout/pull/236) | Open |
+| [pytest-timeout](https://github.com/pytest-dev/pytest-timeout) | [Show the configured session timeout in the pytest header · #235](https://github.com/pytest-dev/pytest-timeout/pull/235) | Open |
+| [pytest-env](https://github.com/pytest-dev/pytest-env) | [Report missing --envfile paths as pytest usage errors · #380](https://github.com/pytest-dev/pytest-env/pull/380) | Open |
 | [iggy](https://github.com/apache/iggy) | [feat(node): expose client lifecycle events through on and once · #4552](https://github.com/apache/iggy/pull/4552) | Open |
 | [petl](https://github.com/petl-developers/petl) | [Check installed wheel and sdist versions in packaging CI · #931](https://github.com/petl-developers/petl/pull/931) | Open |
 | [oxc](https://github.com/oxc-project/oxc) | [feat(linter): add \`node/require-child-process-timeout\` rule · #28926](https://github.com/oxc-project/oxc/pull/28926) | Open |
@@ -139,13 +145,13 @@ Historical landings, manually verified against upstream commits. These receipts 
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/stats-dark.svg?v=eeec7366">
-  <img alt="language and repository stats" src="out/stats-light.svg?v=9fa3cb37">
+  <source media="(prefers-color-scheme: dark)" srcset="out/stats-dark.svg?v=15cde965">
+  <img alt="language and repository stats" src="out/stats-light.svg?v=33ba0ee9">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/heatmap-dark.svg?v=a65ccbb7">
-  <img alt="169 active days in the last year" src="out/heatmap-light.svg?v=d9ab9d8c">
+  <source media="(prefers-color-scheme: dark)" srcset="out/heatmap-dark.svg?v=2687d629">
+  <img alt="170 active days in the last year" src="out/heatmap-light.svg?v=8b7f96b3">
 </picture>
 
 <picture>
