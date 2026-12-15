@@ -10,8 +10,8 @@
 </div>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=6a8c6e53">
-  <img alt="3652 contributions in the last year" src="out/hero-light.svg?v=a9981afe">
+  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=63dd7a8a">
+  <img alt="3661 contributions in the last year" src="out/hero-light.svg?v=379be25a">
 </picture>
 
 <p align="center"><a href="https://forze.in">forze.in</a> &nbsp;·&nbsp; <a href="https://linkedin.com/in/arhambegani">linkedin</a></p>
@@ -55,10 +55,12 @@ The editor side of Forze.
 
 Contributions to public projects outside my own account, refreshed daily from GitHub.
 
-**Merged upstream PRs · 19**
+**Merged upstream PRs · 21**
 
 | Project | Contribution | Status |
 | --- | --- | --- |
+| [pytest-env](https://github.com/pytest-dev/pytest-env) | [🐛 fix(envfile): report missing --envfile paths as usage errors · #380](https://github.com/pytest-dev/pytest-env/pull/380) | Merged · 2026-12-14 |
+| [pytest-env](https://github.com/pytest-dev/pytest-env) | [🐛 fix(config): reject non-string paths in TOML env\_files lists · #381](https://github.com/pytest-dev/pytest-env/pull/381) | Merged · 2026-12-14 |
 | [pytest-env](https://github.com/pytest-dev/pytest-env) | [🐛 fix(config): ignore cycles through skipped templates · #379](https://github.com/pytest-dev/pytest-env/pull/379) | Merged · 2026-12-12 |
 | [bokeh](https://github.com/bokeh/bokeh) | [Add a TextInput caret regression test · #15984](https://github.com/bokeh/bokeh/pull/15984) | Merged · 2026-12-11 |
 | [bokeh](https://github.com/bokeh/bokeh) | [Test that DatePicker displays model value changes · #15903](https://github.com/bokeh/bokeh/pull/15903) | Merged · 2026-12-07 |
@@ -91,12 +93,11 @@ Historical landings, manually verified against upstream commits. These receipts 
 
 | Project | Contribution | Status |
 | --- | --- | --- |
+| [deno](https://github.com/denoland/deno) | [fix(ext/http): honor Connection: close in HTTP/1 responses · #37067](https://github.com/denoland/deno/pull/37067) | Open |
 | [pygments](https://github.com/pygments/pygments) | [Go: recognize hexadecimal floating-point and imaginary literals · #3586](https://github.com/pygments/pygments/pull/3586) | Open |
 | [petl](https://github.com/petl-developers/petl) | [Reject out-of-range negative field indexes in search and searchcomplement · #936](https://github.com/petl-developers/petl/pull/936) | Open |
-| [pytest-env](https://github.com/pytest-dev/pytest-env) | [Reject non-string paths in native TOML env\_files lists · #381](https://github.com/pytest-dev/pytest-env/pull/381) | Open |
 | [pytest-timeout](https://github.com/pytest-dev/pytest-timeout) | [Reject non-finite test and session timeouts · #236](https://github.com/pytest-dev/pytest-timeout/pull/236) | Open |
 | [pytest-timeout](https://github.com/pytest-dev/pytest-timeout) | [Show the configured session timeout in the pytest header · #235](https://github.com/pytest-dev/pytest-timeout/pull/235) | Open |
-| [pytest-env](https://github.com/pytest-dev/pytest-env) | [Report missing --envfile paths as pytest usage errors · #380](https://github.com/pytest-dev/pytest-env/pull/380) | Open |
 | [iggy](https://github.com/apache/iggy) | [feat(node): expose client lifecycle events through on and once · #4552](https://github.com/apache/iggy/pull/4552) | Open |
 | [petl](https://github.com/petl-developers/petl) | [Check installed wheel and sdist versions in packaging CI · #931](https://github.com/petl-developers/petl/pull/931) | Open |
 | [oxc](https://github.com/oxc-project/oxc) | [feat(linter): add \`node/require-child-process-timeout\` rule · #28926](https://github.com/oxc-project/oxc/pull/28926) | Open |
@@ -112,7 +113,6 @@ Historical landings, manually verified against upstream commits. These receipts 
 | [napari](https://github.com/napari/napari) | [Display channel-first RGB images as a single layer · #9945](https://github.com/napari/napari/pull/9945) | Open |
 | [cascadeflow](https://github.com/lemony-ai/cascadeflow) | [fix: replace retired Haiku drafters in domain presets · #212](https://github.com/lemony-ai/cascadeflow/pull/212) | Open |
 | [prettier](https://github.com/prettier/prettier) | [Fix unstable comments before generic function type parameters · #20374](https://github.com/prettier/prettier/pull/20374) | Open |
-| [deno](https://github.com/denoland/deno) | [fix(ext/http): honor Connection: close in HTTP/1 responses · #37067](https://github.com/denoland/deno/pull/37067) | Open |
 | [pygments](https://github.com/pygments/pygments) | [Recognize regular expression literals in the Vala lexer · #3497](https://github.com/pygments/pygments/pull/3497) | Open |
 | [xarray](https://github.com/pydata/xarray) | [Document map\_over\_datasets callback outputs · #11931](https://github.com/pydata/xarray/pull/11931) | Open |
 | [agent-control-standard](https://github.com/GenAI-Security-Project/agent-control-standard) | [refimpl: add first-stage Rust AGT Guardian · #187](https://github.com/GenAI-Security-Project/agent-control-standard/pull/187) | Open |
@@ -145,13 +145,13 @@ Historical landings, manually verified against upstream commits. These receipts 
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/stats-dark.svg?v=15cde965">
-  <img alt="language and repository stats" src="out/stats-light.svg?v=33ba0ee9">
+  <source media="(prefers-color-scheme: dark)" srcset="out/stats-dark.svg?v=f56609f9">
+  <img alt="language and repository stats" src="out/stats-light.svg?v=24e1eb0d">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/heatmap-dark.svg?v=2687d629">
-  <img alt="170 active days in the last year" src="out/heatmap-light.svg?v=8b7f96b3">
+  <source media="(prefers-color-scheme: dark)" srcset="out/heatmap-dark.svg?v=e8c65005">
+  <img alt="172 active days in the last year" src="out/heatmap-light.svg?v=81f1e50e">
 </picture>
 
 <picture>
