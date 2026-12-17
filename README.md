@@ -10,8 +10,8 @@
 </div>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=453b6428">
-  <img alt="3662 contributions in the last year" src="out/hero-light.svg?v=ad126ee7">
+  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=aeda9d3d">
+  <img alt="3667 contributions in the last year" src="out/hero-light.svg?v=643ee987">
 </picture>
 
 <p align="center"><a href="https://forze.in">forze.in</a> &nbsp;·&nbsp; <a href="https://linkedin.com/in/arhambegani">linkedin</a></p>
@@ -93,12 +93,17 @@ Historical landings, manually verified against upstream commits. These receipts 
 
 | Project | Contribution | Status |
 | --- | --- | --- |
+| [recharts](https://github.com/recharts/recharts) | [refactor(types): remove explicit any from chartDataContext.tsx · #8643](https://github.com/recharts/recharts/pull/8643) | Open |
+| [pytest-timeout](https://github.com/pytest-dev/pytest-timeout) | [Document every timeout marker argument and Settings field · #237](https://github.com/pytest-dev/pytest-timeout/pull/237) | Open |
+| [iggy](https://github.com/apache/iggy) | [feat(node): expose client lifecycle events through on and once · #4552](https://github.com/apache/iggy/pull/4552) | Open |
+| [recharts](https://github.com/recharts/recharts) | [refactor(types): remove type assertions from ReduceCSSCalc.ts · #8641](https://github.com/recharts/recharts/pull/8641) | Open |
+| [petl](https://github.com/petl-developers/petl) | [Reject out-of-range negative field indexes in search and searchcomplement · #936](https://github.com/petl-developers/petl/pull/936) | Open |
+| [recharts](https://github.com/recharts/recharts) | [refactor(types): remove explicit any from LogUtils.ts · #8642](https://github.com/recharts/recharts/pull/8642) | Open |
+| [recharts](https://github.com/recharts/recharts) | [refactor(types): remove type assertions from LRUCache.ts · #8640](https://github.com/recharts/recharts/pull/8640) | Open |
 | [deno](https://github.com/denoland/deno) | [fix(ext/http): honor Connection: close in HTTP/1 responses · #37067](https://github.com/denoland/deno/pull/37067) | Open |
 | [pygments](https://github.com/pygments/pygments) | [Go: recognize hexadecimal floating-point and imaginary literals · #3586](https://github.com/pygments/pygments/pull/3586) | Open |
-| [petl](https://github.com/petl-developers/petl) | [Reject out-of-range negative field indexes in search and searchcomplement · #936](https://github.com/petl-developers/petl/pull/936) | Open |
 | [pytest-timeout](https://github.com/pytest-dev/pytest-timeout) | [Reject non-finite test and session timeouts · #236](https://github.com/pytest-dev/pytest-timeout/pull/236) | Open |
 | [pytest-timeout](https://github.com/pytest-dev/pytest-timeout) | [Show the configured session timeout in the pytest header · #235](https://github.com/pytest-dev/pytest-timeout/pull/235) | Open |
-| [iggy](https://github.com/apache/iggy) | [feat(node): expose client lifecycle events through on and once · #4552](https://github.com/apache/iggy/pull/4552) | Open |
 | [petl](https://github.com/petl-developers/petl) | [Check installed wheel and sdist versions in packaging CI · #931](https://github.com/petl-developers/petl/pull/931) | Open |
 | [oxc](https://github.com/oxc-project/oxc) | [feat(linter): add \`node/require-child-process-timeout\` rule · #28926](https://github.com/oxc-project/oxc/pull/28926) | Open |
 | [std](https://github.com/denoland/std) | [fix(json): split top-level numbers on JSON whitespace · #7402](https://github.com/denoland/std/pull/7402) | Open |
@@ -145,13 +150,13 @@ Historical landings, manually verified against upstream commits. These receipts 
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/stats-dark.svg?v=24fb2821">
-  <img alt="language and repository stats" src="out/stats-light.svg?v=de3a1e31">
+  <source media="(prefers-color-scheme: dark)" srcset="out/stats-dark.svg?v=5da50f78">
+  <img alt="language and repository stats" src="out/stats-light.svg?v=fd1cef7a">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/heatmap-dark.svg?v=d51773c8">
-  <img alt="172 active days in the last year" src="out/heatmap-light.svg?v=49a6826f">
+  <source media="(prefers-color-scheme: dark)" srcset="out/heatmap-dark.svg?v=8a969047">
+  <img alt="173 active days in the last year" src="out/heatmap-light.svg?v=abd2c1f4">
 </picture>
 
 <picture>
