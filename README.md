@@ -10,8 +10,8 @@
 </div>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=5d613da8">
-  <img alt="3676 contributions in the last year" src="out/hero-light.svg?v=ae708e3a">
+  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=db262d45">
+  <img alt="3677 contributions in the last year" src="out/hero-light.svg?v=f4e57321">
 </picture>
 
 <p align="center"><a href="https://forze.in">forze.in</a> &nbsp;·&nbsp; <a href="https://linkedin.com/in/arhambegani">linkedin</a></p>
@@ -55,10 +55,11 @@ The editor side of Forze.
 
 Contributions to public projects outside my own account, refreshed daily from GitHub.
 
-**Merged upstream PRs · 24**
+**Merged upstream PRs · 25**
 
 | Project | Contribution | Status |
 | --- | --- | --- |
+| [recharts](https://github.com/recharts/recharts) | [refactor(types): remove type assertions from LRUCache.ts · #8640](https://github.com/recharts/recharts/pull/8640) | Merged · 2026-12-18 |
 | [recharts](https://github.com/recharts/recharts) | [refactor(types): remove explicit any from chartDataContext.tsx · #8643](https://github.com/recharts/recharts/pull/8643) | Merged · 2026-12-17 |
 | [recharts](https://github.com/recharts/recharts) | [refactor(types): remove explicit any from LogUtils.ts · #8642](https://github.com/recharts/recharts/pull/8642) | Merged · 2026-12-17 |
 | [recharts](https://github.com/recharts/recharts) | [refactor(types): remove type assertions from ReduceCSSCalc.ts · #8641](https://github.com/recharts/recharts/pull/8641) | Merged · 2026-12-17 |
@@ -96,12 +97,11 @@ Historical landings, manually verified against upstream commits. These receipts 
 
 | Project | Contribution | Status |
 | --- | --- | --- |
+| [vite](https://github.com/vitejs/vite) | [fix(ssr): throw parse error on undeclared local exports · #24508](https://github.com/vitejs/vite/pull/24508) | Open |
 | [biome](https://github.com/biomejs/biome) | [fix(lint/useMathMinMax): treat Math.min/max calls as repeatable and flatten nested fixes · #13793](https://github.com/biomejs/biome/pull/13793) | Open |
 | [napari](https://github.com/napari/napari) | [Add rgb\_axis to display RGB and RGBA images as a single layer · #10042](https://github.com/napari/napari/pull/10042) | Open |
 | [ruff](https://github.com/astral-sh/ruff) | [\[flake8-type-checking\] Check branch dominance in \`quoted-type-alias\` (\`TC008\`) · #32023](https://github.com/astral-sh/ruff/pull/32023) | Open |
-| [vite](https://github.com/vitejs/vite) | [fix(ssr): throw parse error on undeclared local exports · #24508](https://github.com/vitejs/vite/pull/24508) | Open |
 | [vite](https://github.com/vitejs/vite) | [fix(resolve): prefer tsconfig paths over package.json imports when resolve.tsconfigPaths is enabled · #24507](https://github.com/vitejs/vite/pull/24507) | Open |
-| [recharts](https://github.com/recharts/recharts) | [refactor(types): remove type assertions from LRUCache.ts · #8640](https://github.com/recharts/recharts/pull/8640) | Open |
 | [petl](https://github.com/petl-developers/petl) | [Reject out-of-range negative field indexes in search and searchcomplement · #936](https://github.com/petl-developers/petl/pull/936) | Open |
 | [mne-python](https://github.com/mne-tools/mne-python) | [Align complex Welch coefficient scaling with multitaper · #14574](https://github.com/mne-tools/mne-python/pull/14574) | Open |
 | [oxc](https://github.com/oxc-project/oxc) | [feat(linter): add \`node/require-child-process-timeout\` rule · #28926](https://github.com/oxc-project/oxc/pull/28926) | Open |
