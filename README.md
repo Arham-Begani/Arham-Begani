@@ -10,8 +10,8 @@
 </div>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=aeda9d3d">
-  <img alt="3667 contributions in the last year" src="out/hero-light.svg?v=643ee987">
+  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=5d613da8">
+  <img alt="3676 contributions in the last year" src="out/hero-light.svg?v=ae708e3a">
 </picture>
 
 <p align="center"><a href="https://forze.in">forze.in</a> &nbsp;·&nbsp; <a href="https://linkedin.com/in/arhambegani">linkedin</a></p>
@@ -55,10 +55,13 @@ The editor side of Forze.
 
 Contributions to public projects outside my own account, refreshed daily from GitHub.
 
-**Merged upstream PRs · 21**
+**Merged upstream PRs · 24**
 
 | Project | Contribution | Status |
 | --- | --- | --- |
+| [recharts](https://github.com/recharts/recharts) | [refactor(types): remove explicit any from chartDataContext.tsx · #8643](https://github.com/recharts/recharts/pull/8643) | Merged · 2026-12-17 |
+| [recharts](https://github.com/recharts/recharts) | [refactor(types): remove explicit any from LogUtils.ts · #8642](https://github.com/recharts/recharts/pull/8642) | Merged · 2026-12-17 |
+| [recharts](https://github.com/recharts/recharts) | [refactor(types): remove type assertions from ReduceCSSCalc.ts · #8641](https://github.com/recharts/recharts/pull/8641) | Merged · 2026-12-17 |
 | [pytest-env](https://github.com/pytest-dev/pytest-env) | [🐛 fix(envfile): report missing --envfile paths as usage errors · #380](https://github.com/pytest-dev/pytest-env/pull/380) | Merged · 2026-12-14 |
 | [pytest-env](https://github.com/pytest-dev/pytest-env) | [🐛 fix(config): reject non-string paths in TOML env\_files lists · #381](https://github.com/pytest-dev/pytest-env/pull/381) | Merged · 2026-12-14 |
 | [pytest-env](https://github.com/pytest-dev/pytest-env) | [🐛 fix(config): ignore cycles through skipped templates · #379](https://github.com/pytest-dev/pytest-env/pull/379) | Merged · 2026-12-12 |
@@ -93,29 +96,31 @@ Historical landings, manually verified against upstream commits. These receipts 
 
 | Project | Contribution | Status |
 | --- | --- | --- |
-| [recharts](https://github.com/recharts/recharts) | [refactor(types): remove explicit any from chartDataContext.tsx · #8643](https://github.com/recharts/recharts/pull/8643) | Open |
-| [pytest-timeout](https://github.com/pytest-dev/pytest-timeout) | [Document every timeout marker argument and Settings field · #237](https://github.com/pytest-dev/pytest-timeout/pull/237) | Open |
-| [iggy](https://github.com/apache/iggy) | [feat(node): expose client lifecycle events through on and once · #4552](https://github.com/apache/iggy/pull/4552) | Open |
-| [recharts](https://github.com/recharts/recharts) | [refactor(types): remove type assertions from ReduceCSSCalc.ts · #8641](https://github.com/recharts/recharts/pull/8641) | Open |
-| [petl](https://github.com/petl-developers/petl) | [Reject out-of-range negative field indexes in search and searchcomplement · #936](https://github.com/petl-developers/petl/pull/936) | Open |
-| [recharts](https://github.com/recharts/recharts) | [refactor(types): remove explicit any from LogUtils.ts · #8642](https://github.com/recharts/recharts/pull/8642) | Open |
+| [biome](https://github.com/biomejs/biome) | [fix(lint/useMathMinMax): treat Math.min/max calls as repeatable and flatten nested fixes · #13793](https://github.com/biomejs/biome/pull/13793) | Open |
+| [napari](https://github.com/napari/napari) | [Add rgb\_axis to display RGB and RGBA images as a single layer · #10042](https://github.com/napari/napari/pull/10042) | Open |
+| [ruff](https://github.com/astral-sh/ruff) | [\[flake8-type-checking\] Check branch dominance in \`quoted-type-alias\` (\`TC008\`) · #32023](https://github.com/astral-sh/ruff/pull/32023) | Open |
+| [vite](https://github.com/vitejs/vite) | [fix(ssr): throw parse error on undeclared local exports · #24508](https://github.com/vitejs/vite/pull/24508) | Open |
+| [vite](https://github.com/vitejs/vite) | [fix(resolve): prefer tsconfig paths over package.json imports when resolve.tsconfigPaths is enabled · #24507](https://github.com/vitejs/vite/pull/24507) | Open |
 | [recharts](https://github.com/recharts/recharts) | [refactor(types): remove type assertions from LRUCache.ts · #8640](https://github.com/recharts/recharts/pull/8640) | Open |
+| [petl](https://github.com/petl-developers/petl) | [Reject out-of-range negative field indexes in search and searchcomplement · #936](https://github.com/petl-developers/petl/pull/936) | Open |
+| [mne-python](https://github.com/mne-tools/mne-python) | [Align complex Welch coefficient scaling with multitaper · #14574](https://github.com/mne-tools/mne-python/pull/14574) | Open |
+| [oxc](https://github.com/oxc-project/oxc) | [feat(linter): add \`node/require-child-process-timeout\` rule · #28926](https://github.com/oxc-project/oxc/pull/28926) | Open |
+| [napari](https://github.com/napari/napari) | [Display channel-first RGB images as a single layer · #9945](https://github.com/napari/napari/pull/9945) | Open |
+| [pandas](https://github.com/pandas-dev/pandas) | [BUG: support percent-style float formats for nullable floats in to\_st… · #72205](https://github.com/pandas-dev/pandas/pull/72205) | Open |
+| [iggy](https://github.com/apache/iggy) | [feat(node): expose client lifecycle events through on and once · #4552](https://github.com/apache/iggy/pull/4552) | Open |
+| [pytest-timeout](https://github.com/pytest-dev/pytest-timeout) | [Document every timeout marker argument and Settings field · #237](https://github.com/pytest-dev/pytest-timeout/pull/237) | Open |
 | [deno](https://github.com/denoland/deno) | [fix(ext/http): honor Connection: close in HTTP/1 responses · #37067](https://github.com/denoland/deno/pull/37067) | Open |
 | [pygments](https://github.com/pygments/pygments) | [Go: recognize hexadecimal floating-point and imaginary literals · #3586](https://github.com/pygments/pygments/pull/3586) | Open |
 | [pytest-timeout](https://github.com/pytest-dev/pytest-timeout) | [Reject non-finite test and session timeouts · #236](https://github.com/pytest-dev/pytest-timeout/pull/236) | Open |
 | [pytest-timeout](https://github.com/pytest-dev/pytest-timeout) | [Show the configured session timeout in the pytest header · #235](https://github.com/pytest-dev/pytest-timeout/pull/235) | Open |
 | [petl](https://github.com/petl-developers/petl) | [Check installed wheel and sdist versions in packaging CI · #931](https://github.com/petl-developers/petl/pull/931) | Open |
-| [oxc](https://github.com/oxc-project/oxc) | [feat(linter): add \`node/require-child-process-timeout\` rule · #28926](https://github.com/oxc-project/oxc/pull/28926) | Open |
 | [std](https://github.com/denoland/std) | [fix(json): split top-level numbers on JSON whitespace · #7402](https://github.com/denoland/std/pull/7402) | Open |
 | [github-mcp-server](https://github.com/github/github-mcp-server) | [feat: Support choosing the merge commit author email · #3852](https://github.com/github/github-mcp-server/pull/3852) | Open |
-| [pandas](https://github.com/pandas-dev/pandas) | [BUG: support percent-style float formats for nullable floats in to\_st… · #72205](https://github.com/pandas-dev/pandas/pull/72205) | Open |
 | [excalidraw](https://github.com/excalidraw/excalidraw) | [fix(app): show recovery instructions when the editor cannot load · #12668](https://github.com/excalidraw/excalidraw/pull/12668) | Open |
 | [recharts](https://github.com/recharts/recharts) | [fix(Text): measure text in px when fontSize is a unitless number · #8470](https://github.com/recharts/recharts/pull/8470) | Open |
-| [mne-python](https://github.com/mne-tools/mne-python) | [Align complex Welch coefficient scaling with multitaper · #14574](https://github.com/mne-tools/mne-python/pull/14574) | Open |
 | [recharts](https://github.com/recharts/recharts) | [fix(Text): do not put a space before the truncation ellipsis · #8471](https://github.com/recharts/recharts/pull/8471) | Open |
 | [bokeh](https://github.com/bokeh/bokeh) | [Fix ContourColorBar orientation changes after rendering · #15987](https://github.com/bokeh/bokeh/pull/15987) | Open |
 | [cascadeflow](https://github.com/lemony-ai/cascadeflow) | [fix: compute median streaming confidence for even token counts · #214](https://github.com/lemony-ai/cascadeflow/pull/214) | Open |
-| [napari](https://github.com/napari/napari) | [Display channel-first RGB images as a single layer · #9945](https://github.com/napari/napari/pull/9945) | Open |
 | [cascadeflow](https://github.com/lemony-ai/cascadeflow) | [fix: replace retired Haiku drafters in domain presets · #212](https://github.com/lemony-ai/cascadeflow/pull/212) | Open |
 | [prettier](https://github.com/prettier/prettier) | [Fix unstable comments before generic function type parameters · #20374](https://github.com/prettier/prettier/pull/20374) | Open |
 | [pygments](https://github.com/pygments/pygments) | [Recognize regular expression literals in the Vala lexer · #3497](https://github.com/pygments/pygments/pull/3497) | Open |
@@ -150,13 +155,13 @@ Historical landings, manually verified against upstream commits. These receipts 
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/stats-dark.svg?v=5da50f78">
-  <img alt="language and repository stats" src="out/stats-light.svg?v=fd1cef7a">
+  <source media="(prefers-color-scheme: dark)" srcset="out/stats-dark.svg?v=3363716d">
+  <img alt="language and repository stats" src="out/stats-light.svg?v=383e48e5">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/heatmap-dark.svg?v=8a969047">
-  <img alt="173 active days in the last year" src="out/heatmap-light.svg?v=abd2c1f4">
+  <source media="(prefers-color-scheme: dark)" srcset="out/heatmap-dark.svg?v=8a6e8dc2">
+  <img alt="174 active days in the last year" src="out/heatmap-light.svg?v=b9e8e872">
 </picture>
 
 <picture>
