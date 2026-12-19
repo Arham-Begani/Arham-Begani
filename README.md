@@ -10,8 +10,8 @@
 </div>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=db262d45">
-  <img alt="3677 contributions in the last year" src="out/hero-light.svg?v=f4e57321">
+  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=8a929100">
+  <img alt="3681 contributions in the last year" src="out/hero-light.svg?v=d2784f36">
 </picture>
 
 <p align="center"><a href="https://forze.in">forze.in</a> &nbsp;·&nbsp; <a href="https://linkedin.com/in/arhambegani">linkedin</a></p>
@@ -97,16 +97,17 @@ Historical landings, manually verified against upstream commits. These receipts 
 
 | Project | Contribution | Status |
 | --- | --- | --- |
-| [vite](https://github.com/vitejs/vite) | [fix(ssr): throw parse error on undeclared local exports · #24508](https://github.com/vitejs/vite/pull/24508) | Open |
+| [orm](https://github.com/prisma/orm) | [fix(postgis): encode empty geometries as EMPTY in EWKT · #31505](https://github.com/prisma/orm/pull/31505) | Open |
+| [std](https://github.com/denoland/std) | [fix(json): split top-level numbers on JSON whitespace · #7402](https://github.com/denoland/std/pull/7402) | Open |
 | [biome](https://github.com/biomejs/biome) | [fix(lint/useMathMinMax): treat Math.min/max calls as repeatable and flatten nested fixes · #13793](https://github.com/biomejs/biome/pull/13793) | Open |
-| [napari](https://github.com/napari/napari) | [Add rgb\_axis to display RGB and RGBA images as a single layer · #10042](https://github.com/napari/napari/pull/10042) | Open |
-| [ruff](https://github.com/astral-sh/ruff) | [\[flake8-type-checking\] Check branch dominance in \`quoted-type-alias\` (\`TC008\`) · #32023](https://github.com/astral-sh/ruff/pull/32023) | Open |
+| [tiptap](https://github.com/ueberdosis/tiptap) | [fix(extension-bubble-menu): hide menu when focus leaves menu element · #9064](https://github.com/ueberdosis/tiptap/pull/9064) | Open |
 | [vite](https://github.com/vitejs/vite) | [fix(resolve): prefer tsconfig paths over package.json imports when resolve.tsconfigPaths is enabled · #24507](https://github.com/vitejs/vite/pull/24507) | Open |
+| [vite](https://github.com/vitejs/vite) | [fix(ssr): throw parse error on undeclared local exports · #24508](https://github.com/vitejs/vite/pull/24508) | Open |
+| [napari](https://github.com/napari/napari) | [Add rgb\_axis to display RGB and RGBA images as a single layer · #10042](https://github.com/napari/napari/pull/10042) | Open |
 | [petl](https://github.com/petl-developers/petl) | [Reject out-of-range negative field indexes in search and searchcomplement · #936](https://github.com/petl-developers/petl/pull/936) | Open |
 | [mne-python](https://github.com/mne-tools/mne-python) | [Align complex Welch coefficient scaling with multitaper · #14574](https://github.com/mne-tools/mne-python/pull/14574) | Open |
 | [oxc](https://github.com/oxc-project/oxc) | [feat(linter): add \`node/require-child-process-timeout\` rule · #28926](https://github.com/oxc-project/oxc/pull/28926) | Open |
 | [napari](https://github.com/napari/napari) | [Display channel-first RGB images as a single layer · #9945](https://github.com/napari/napari/pull/9945) | Open |
-| [pandas](https://github.com/pandas-dev/pandas) | [BUG: support percent-style float formats for nullable floats in to\_st… · #72205](https://github.com/pandas-dev/pandas/pull/72205) | Open |
 | [iggy](https://github.com/apache/iggy) | [feat(node): expose client lifecycle events through on and once · #4552](https://github.com/apache/iggy/pull/4552) | Open |
 | [pytest-timeout](https://github.com/pytest-dev/pytest-timeout) | [Document every timeout marker argument and Settings field · #237](https://github.com/pytest-dev/pytest-timeout/pull/237) | Open |
 | [deno](https://github.com/denoland/deno) | [fix(ext/http): honor Connection: close in HTTP/1 responses · #37067](https://github.com/denoland/deno/pull/37067) | Open |
@@ -114,7 +115,6 @@ Historical landings, manually verified against upstream commits. These receipts 
 | [pytest-timeout](https://github.com/pytest-dev/pytest-timeout) | [Reject non-finite test and session timeouts · #236](https://github.com/pytest-dev/pytest-timeout/pull/236) | Open |
 | [pytest-timeout](https://github.com/pytest-dev/pytest-timeout) | [Show the configured session timeout in the pytest header · #235](https://github.com/pytest-dev/pytest-timeout/pull/235) | Open |
 | [petl](https://github.com/petl-developers/petl) | [Check installed wheel and sdist versions in packaging CI · #931](https://github.com/petl-developers/petl/pull/931) | Open |
-| [std](https://github.com/denoland/std) | [fix(json): split top-level numbers on JSON whitespace · #7402](https://github.com/denoland/std/pull/7402) | Open |
 | [github-mcp-server](https://github.com/github/github-mcp-server) | [feat: Support choosing the merge commit author email · #3852](https://github.com/github/github-mcp-server/pull/3852) | Open |
 | [excalidraw](https://github.com/excalidraw/excalidraw) | [fix(app): show recovery instructions when the editor cannot load · #12668](https://github.com/excalidraw/excalidraw/pull/12668) | Open |
 | [recharts](https://github.com/recharts/recharts) | [fix(Text): measure text in px when fontSize is a unitless number · #8470](https://github.com/recharts/recharts/pull/8470) | Open |
@@ -130,10 +130,12 @@ Historical landings, manually verified against upstream commits. These receipts 
 | [vite](https://github.com/vitejs/vite) | [fix(optimizer): preserve explicit asset queries in dependencies (fix #20285) · #23962](https://github.com/vitejs/vite/pull/23962) | Open |
 
 <details>
-<summary>Closed without merging · 10</summary>
+<summary>Closed without merging · 12</summary>
 
 | Project | Contribution | Status |
 | --- | --- | --- |
+| [pandas](https://github.com/pandas-dev/pandas) | [BUG: support percent-style float formats for nullable floats in to\_st… · #72205](https://github.com/pandas-dev/pandas/pull/72205) | Closed without merge |
+| [ruff](https://github.com/astral-sh/ruff) | [\[flake8-type-checking\] Check branch dominance in \`quoted-type-alias\` (\`TC008\`) · #32023](https://github.com/astral-sh/ruff/pull/32023) | Closed without merge |
 | [pyrefly](https://github.com/pyrefly-org/pyrefly) | [Semantic tokens quoted annotations · #5801](https://github.com/pyrefly-org/pyrefly/pull/5801) | Closed without merge |
 | [astropy](https://github.com/astropy/astropy) | [Add lightday to astrophysical length units · #20912](https://github.com/astropy/astropy/pull/20912) | Closed without merge |
 | [langchainjs](https://github.com/langchain-ai/langchainjs) | [fix(anthropic): default ChatAnthropic to claude-sonnet-5-5 · #11943](https://github.com/langchain-ai/langchainjs/pull/11943) | Closed without merge |
@@ -160,8 +162,8 @@ Historical landings, manually verified against upstream commits. These receipts 
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/heatmap-dark.svg?v=8a6e8dc2">
-  <img alt="174 active days in the last year" src="out/heatmap-light.svg?v=b9e8e872">
+  <source media="(prefers-color-scheme: dark)" srcset="out/heatmap-dark.svg?v=5d92fc42">
+  <img alt="174 active days in the last year" src="out/heatmap-light.svg?v=589b293b">
 </picture>
 
 <picture>
