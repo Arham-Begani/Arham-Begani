@@ -97,10 +97,11 @@ Historical landings, manually verified against upstream commits. These receipts 
 
 | Project | Contribution | Status |
 | --- | --- | --- |
-| [orm](https://github.com/prisma/orm) | [fix(postgis): encode empty geometries as EMPTY in EWKT · #31505](https://github.com/prisma/orm/pull/31505) | Open |
-| [std](https://github.com/denoland/std) | [fix(json): split top-level numbers on JSON whitespace · #7402](https://github.com/denoland/std/pull/7402) | Open |
+| [iggy](https://github.com/apache/iggy) | [feat(node): expose client lifecycle events through on and once · #4552](https://github.com/apache/iggy/pull/4552) | Open |
 | [biome](https://github.com/biomejs/biome) | [fix(lint/useMathMinMax): treat Math.min/max calls as repeatable and flatten nested fixes · #13793](https://github.com/biomejs/biome/pull/13793) | Open |
 | [tiptap](https://github.com/ueberdosis/tiptap) | [fix(extension-bubble-menu): hide menu when focus leaves menu element · #9064](https://github.com/ueberdosis/tiptap/pull/9064) | Open |
+| [orm](https://github.com/prisma/orm) | [fix(postgis): encode empty geometries as EMPTY in EWKT · #31505](https://github.com/prisma/orm/pull/31505) | Open |
+| [std](https://github.com/denoland/std) | [fix(json): split top-level numbers on JSON whitespace · #7402](https://github.com/denoland/std/pull/7402) | Open |
 | [vite](https://github.com/vitejs/vite) | [fix(resolve): prefer tsconfig paths over package.json imports when resolve.tsconfigPaths is enabled · #24507](https://github.com/vitejs/vite/pull/24507) | Open |
 | [vite](https://github.com/vitejs/vite) | [fix(ssr): throw parse error on undeclared local exports · #24508](https://github.com/vitejs/vite/pull/24508) | Open |
 | [napari](https://github.com/napari/napari) | [Add rgb\_axis to display RGB and RGBA images as a single layer · #10042](https://github.com/napari/napari/pull/10042) | Open |
@@ -108,7 +109,6 @@ Historical landings, manually verified against upstream commits. These receipts 
 | [mne-python](https://github.com/mne-tools/mne-python) | [Align complex Welch coefficient scaling with multitaper · #14574](https://github.com/mne-tools/mne-python/pull/14574) | Open |
 | [oxc](https://github.com/oxc-project/oxc) | [feat(linter): add \`node/require-child-process-timeout\` rule · #28926](https://github.com/oxc-project/oxc/pull/28926) | Open |
 | [napari](https://github.com/napari/napari) | [Display channel-first RGB images as a single layer · #9945](https://github.com/napari/napari/pull/9945) | Open |
-| [iggy](https://github.com/apache/iggy) | [feat(node): expose client lifecycle events through on and once · #4552](https://github.com/apache/iggy/pull/4552) | Open |
 | [pytest-timeout](https://github.com/pytest-dev/pytest-timeout) | [Document every timeout marker argument and Settings field · #237](https://github.com/pytest-dev/pytest-timeout/pull/237) | Open |
 | [deno](https://github.com/denoland/deno) | [fix(ext/http): honor Connection: close in HTTP/1 responses · #37067](https://github.com/denoland/deno/pull/37067) | Open |
 | [pygments](https://github.com/pygments/pygments) | [Go: recognize hexadecimal floating-point and imaginary literals · #3586](https://github.com/pygments/pygments/pull/3586) | Open |
