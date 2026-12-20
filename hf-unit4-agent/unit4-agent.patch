@@ -1,4 +1,4 @@
-From 3275acf2b5a16ac77a950923ffcb8fed0630a1e6 Mon Sep 17 00:00:00 2001
+From 65c98902b114b262defbb19844cc80f2e0e885bb Mon Sep 17 00:00:00 2001
 From: unit4-agent <unit4-agent@users.noreply.huggingface.co>
 Date: Sun, 20 Dec 2026 06:56:31 +0000
 Subject: [PATCH] Replace placeholder with small tool-using agent; add
@@ -8,8 +8,8 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01VCTjcGPmuuPGbviZshW73J
 ---
  .gitignore                       |   3 +
- AGENT.md                         |  20 +
- agent.py                         | 659 +++++++++++++++++++++++++++++++
+ AGENT.md                         |  26 ++
+ agent.py                         | 675 +++++++++++++++++++++++++++++++
  app.py                           |  81 ++--
  dry_run.py                       |  81 ++++
  requirements.txt                 |   4 +-
@@ -17,8 +17,8 @@ Claude-Session: https://claude.ai/code/session_01VCTjcGPmuuPGbviZshW73J
  tests/fixtures/questions.json    |   6 +
  tests/fixtures/sales.csv         |   5 +
  tests/fixtures/warehouse_log.txt |   5 +
- tests/test_agent.py              | 596 ++++++++++++++++++++++++++++
- 11 files changed, 1431 insertions(+), 29 deletions(-)
+ tests/test_agent.py              | 637 +++++++++++++++++++++++++++++
+ 11 files changed, 1494 insertions(+), 29 deletions(-)
  create mode 100644 .gitignore
  create mode 100644 AGENT.md
  create mode 100644 agent.py
@@ -40,10 +40,10 @@ index 0000000..b6cf5f0
 +.env
 diff --git a/AGENT.md b/AGENT.md
 new file mode 100644
-index 0000000..67ea96b
+index 0000000..61cae50
 --- /dev/null
 +++ b/AGENT.md
-@@ -0,0 +1,20 @@
+@@ -0,0 +1,26 @@
 +# Unit 4 agent: how it works
 +
 +- `agent.py`: the agent. One OpenAI-compatible chat model, a safe calculator,
@@ -63,13 +63,19 @@ index 0000000..67ea96b
 +| `MODEL_API_KEY` *or* `HF_TOKEN` | Secret | yes | none |
 +| `MODEL_ID` | Variable | no | `meta-llama/Llama-3.3-70B-Instruct` |
 +| `MODEL_BASE_URL` | Variable | no | `https://router.huggingface.co/v1` |
-+| `MODEL_TIMEOUT`, `TOOL_TIMEOUT`, `QUESTION_TIMEOUT`, `MAX_STEPS` | Variable | no | 60, 20, 240, 8 |
++| `MODEL_TIMEOUT`, `TOOL_TIMEOUT`, `QUESTION_TIMEOUT`, `MAX_STEPS`, `MODEL_MAX_TOKENS` | Variable | no | 60, 20, 240, 8, 2048 |
++
++Any OpenAI-compatible provider works. For Google's Gemini API free tier set
++`MODEL_API_KEY` to a Google AI Studio key, `MODEL_BASE_URL` to
++`https://generativelanguage.googleapis.com/v1beta/openai` and `MODEL_ID` to a
++free Gemini model ID listed in AI Studio. Rate-limit replies (HTTP 429) are
++retried up to 4 times with capped waits.
 diff --git a/agent.py b/agent.py
 new file mode 100644
-index 0000000..4d47209
+index 0000000..2a23232
 --- /dev/null
 +++ b/agent.py
-@@ -0,0 +1,659 @@
+@@ -0,0 +1,675 @@
 +"""A small tool-using agent for the Hugging Face Agents Course, Unit 4.
 +
 +One configurable chat model (any OpenAI-compatible /chat/completions endpoint),
@@ -85,7 +91,7 @@ index 0000000..4d47209
 +    MODEL_API_KEY   API key for the model endpoint (falls back to HF_TOKEN)
 +    MODEL_ID        model name           (default: meta-llama/Llama-3.3-70B-Instruct)
 +    MODEL_BASE_URL  OpenAI-compatible base URL (default: https://router.huggingface.co/v1)
-+    MODEL_TIMEOUT, TOOL_TIMEOUT, QUESTION_TIMEOUT (seconds), MAX_STEPS
++    MODEL_TIMEOUT, TOOL_TIMEOUT, QUESTION_TIMEOUT (seconds), MAX_STEPS, MODEL_MAX_TOKENS
 +"""
 +
 +from __future__ import annotations
@@ -519,24 +525,40 @@ index 0000000..4d47209
 +                "No model API key found. Set the Space Secret MODEL_API_KEY "
 +                "(or HF_TOKEN for the Hugging Face router) and restart the Space.")
 +        self.timeout = timeout or _env_float("MODEL_TIMEOUT", 60)
++        self.max_tokens = int(_env_float("MODEL_MAX_TOKENS", 2048))
++        self.max_retries = 4
++        self.retry_base = 2.0  # seconds; doubles each retry, each wait capped at 30 s
 +        self.session = session or requests.Session()
 +
-+    def __call__(self, messages: list[dict]) -> str:
++    def _post(self, messages: list[dict]) -> requests.Response:
 +        try:
-+            resp = self.session.post(
++            return self.session.post(
 +                f"{self.base_url}/chat/completions",
 +                headers={"Authorization": f"Bearer {self.api_key}"},
 +                json={"model": self.model_id, "messages": messages,
-+                      "temperature": 0, "max_tokens": 1024},
++                      "temperature": 0, "max_tokens": self.max_tokens},
 +                timeout=(5, self.timeout))
 +        except requests.Timeout as exc:
 +            raise ModelError(f"model request timed out after {self.timeout}s") from exc
 +        except requests.RequestException as exc:
 +            raise ModelError(f"model request failed: {exc}") from exc
++
++    def __call__(self, messages: list[dict]) -> str:
++        # Free tiers rate-limit hard: retry 429/5xx a few times with a capped wait.
++        for attempt in range(self.max_retries + 1):
++            resp = self._post(messages)
++            if resp.status_code not in (429, 500, 502, 503) or attempt == self.max_retries:
++                break
++            retry_after = resp.headers.get("retry-after", "")
++            wait = float(retry_after) if retry_after.isdigit() else self.retry_base * 2 ** attempt
++            time.sleep(min(wait, 30))
 +        if resp.status_code in (401, 403):
 +            raise ModelError(f"model endpoint rejected the API key (HTTP {resp.status_code})")
 +        if resp.status_code == 402:
 +            raise ModelError("model endpoint says the free credits/quota are used up (HTTP 402)")
++        if resp.status_code == 429:
++            raise ModelError("model endpoint rate limit or daily free quota reached (HTTP 429): "
++                             + resp.text[:200])
 +        if resp.status_code >= 400:
 +            raise ModelError(f"model endpoint error HTTP {resp.status_code}: {resp.text[:300]}")
 +        try:
@@ -990,10 +1012,10 @@ index 0000000..fcae962
 +- Restocked green umbrellas on shelf D1.
 diff --git a/tests/test_agent.py b/tests/test_agent.py
 new file mode 100644
-index 0000000..ee2ad10
+index 0000000..fc39c5d
 --- /dev/null
 +++ b/tests/test_agent.py
-@@ -0,0 +1,596 @@
+@@ -0,0 +1,637 @@
 +"""Tests for the Unit 4 agent. Run: python -m unittest -v
 +
 +All fixtures are original. The model is either a scripted fake or a local fake
@@ -1357,6 +1379,47 @@ index 0000000..ee2ad10
 +            self.assertEqual(headers.get("Authorization"), "Bearer test-key")
 +            second = json.loads(srv.handler.requests_seen[1][3])
 +            self.assertIn("Observation from calculator:\n42", second["messages"][-1]["content"])
++
++    def test_retries_rate_limit_then_succeeds(self):
++        ok = json.dumps({"choices": [{"message": {"content": '{"final_answer": "9"}'}}]}).encode()
++        statuses = iter([429, 503, 200])
++
++        class Flaky(_Handler):
++            routes = {}
++            requests_seen = []
++
++            def _serve(self, body_in=None):
++                type(self).requests_seen.append(1)
++                status = next(statuses)
++                self.send_response(status)
++                if status == 429:
++                    self.send_header("Retry-After", "0")
++                body = ok if status == 200 else b"{}"
++                self.send_header("Content-Length", str(len(body)))
++                self.end_headers()
++                self.wfile.write(body)
++
++        httpd = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Flaky)
++        threading.Thread(target=httpd.serve_forever, daemon=True).start()
++        try:
++            model = ChatModel(model_id="m", base_url=f"http://127.0.0.1:{httpd.server_address[1]}/v1",
++                              api_key="test-key", session=local_session())
++            model.retry_base = 0.05
++            self.assertEqual(model([{"role": "user", "content": "hi"}]), '{"final_answer": "9"}')
++            self.assertEqual(len(Flaky.requests_seen), 3)
++        finally:
++            httpd.shutdown()
++            httpd.server_close()
++
++    def test_rate_limit_gives_up_with_clear_error(self):
++        with LocalServer({"/v1/chat/completions": (429, "application/json", b'{"error":"quota"}', 0)}) as srv:
++            model = ChatModel(model_id="m", base_url=srv.url + "/v1", api_key="k",
++                              session=local_session())
++            model.retry_base = 0.01
++            with self.assertRaises(ModelError) as ctx:
++                model([{"role": "user", "content": "hi"}])
++            self.assertIn("rate limit or daily free quota", str(ctx.exception))
++            self.assertEqual(len(srv.handler.requests_seen), model.max_retries + 1)
 +
 +    def test_auth_and_quota_errors(self):
 +        for status, phrase in ((401, "rejected the API key"), (402, "credits/quota")):

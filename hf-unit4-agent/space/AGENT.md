@@ -17,4 +17,10 @@
 | `MODEL_API_KEY` *or* `HF_TOKEN` | Secret | yes | none |
 | `MODEL_ID` | Variable | no | `meta-llama/Llama-3.3-70B-Instruct` |
 | `MODEL_BASE_URL` | Variable | no | `https://router.huggingface.co/v1` |
-| `MODEL_TIMEOUT`, `TOOL_TIMEOUT`, `QUESTION_TIMEOUT`, `MAX_STEPS` | Variable | no | 60, 20, 240, 8 |
+| `MODEL_TIMEOUT`, `TOOL_TIMEOUT`, `QUESTION_TIMEOUT`, `MAX_STEPS`, `MODEL_MAX_TOKENS` | Variable | no | 60, 20, 240, 8, 2048 |
+
+Any OpenAI-compatible provider works. For Google's Gemini API free tier set
+`MODEL_API_KEY` to a Google AI Studio key, `MODEL_BASE_URL` to
+`https://generativelanguage.googleapis.com/v1beta/openai` and `MODEL_ID` to a
+free Gemini model ID listed in AI Studio. Rate-limit replies (HTTP 429) are
+retried up to 4 times with capped waits.

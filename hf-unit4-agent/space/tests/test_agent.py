@@ -362,6 +362,47 @@ class TestModelClientHTTP(unittest.TestCase):
             second = json.loads(srv.handler.requests_seen[1][3])
             self.assertIn("Observation from calculator:\n42", second["messages"][-1]["content"])
 
+    def test_retries_rate_limit_then_succeeds(self):
+        ok = json.dumps({"choices": [{"message": {"content": '{"final_answer": "9"}'}}]}).encode()
+        statuses = iter([429, 503, 200])
+
+        class Flaky(_Handler):
+            routes = {}
+            requests_seen = []
+
+            def _serve(self, body_in=None):
+                type(self).requests_seen.append(1)
+                status = next(statuses)
+                self.send_response(status)
+                if status == 429:
+                    self.send_header("Retry-After", "0")
+                body = ok if status == 200 else b"{}"
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+
+        httpd = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Flaky)
+        threading.Thread(target=httpd.serve_forever, daemon=True).start()
+        try:
+            model = ChatModel(model_id="m", base_url=f"http://127.0.0.1:{httpd.server_address[1]}/v1",
+                              api_key="test-key", session=local_session())
+            model.retry_base = 0.05
+            self.assertEqual(model([{"role": "user", "content": "hi"}]), '{"final_answer": "9"}')
+            self.assertEqual(len(Flaky.requests_seen), 3)
+        finally:
+            httpd.shutdown()
+            httpd.server_close()
+
+    def test_rate_limit_gives_up_with_clear_error(self):
+        with LocalServer({"/v1/chat/completions": (429, "application/json", b'{"error":"quota"}', 0)}) as srv:
+            model = ChatModel(model_id="m", base_url=srv.url + "/v1", api_key="k",
+                              session=local_session())
+            model.retry_base = 0.01
+            with self.assertRaises(ModelError) as ctx:
+                model([{"role": "user", "content": "hi"}])
+            self.assertIn("rate limit or daily free quota", str(ctx.exception))
+            self.assertEqual(len(srv.handler.requests_seen), model.max_retries + 1)
+
     def test_auth_and_quota_errors(self):
         for status, phrase in ((401, "rejected the API key"), (402, "credits/quota")):
             with LocalServer({"/v1/chat/completions": (status, "application/json", b"{}", 0)}) as srv:

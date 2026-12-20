@@ -13,7 +13,7 @@ Configuration (environment variables / Space Secrets):
     MODEL_API_KEY   API key for the model endpoint (falls back to HF_TOKEN)
     MODEL_ID        model name           (default: meta-llama/Llama-3.3-70B-Instruct)
     MODEL_BASE_URL  OpenAI-compatible base URL (default: https://router.huggingface.co/v1)
-    MODEL_TIMEOUT, TOOL_TIMEOUT, QUESTION_TIMEOUT (seconds), MAX_STEPS
+    MODEL_TIMEOUT, TOOL_TIMEOUT, QUESTION_TIMEOUT (seconds), MAX_STEPS, MODEL_MAX_TOKENS
 """
 
 from __future__ import annotations
@@ -447,24 +447,40 @@ class ChatModel:
                 "No model API key found. Set the Space Secret MODEL_API_KEY "
                 "(or HF_TOKEN for the Hugging Face router) and restart the Space.")
         self.timeout = timeout or _env_float("MODEL_TIMEOUT", 60)
+        self.max_tokens = int(_env_float("MODEL_MAX_TOKENS", 2048))
+        self.max_retries = 4
+        self.retry_base = 2.0  # seconds; doubles each retry, each wait capped at 30 s
         self.session = session or requests.Session()
 
-    def __call__(self, messages: list[dict]) -> str:
+    def _post(self, messages: list[dict]) -> requests.Response:
         try:
-            resp = self.session.post(
+            return self.session.post(
                 f"{self.base_url}/chat/completions",
                 headers={"Authorization": f"Bearer {self.api_key}"},
                 json={"model": self.model_id, "messages": messages,
-                      "temperature": 0, "max_tokens": 1024},
+                      "temperature": 0, "max_tokens": self.max_tokens},
                 timeout=(5, self.timeout))
         except requests.Timeout as exc:
             raise ModelError(f"model request timed out after {self.timeout}s") from exc
         except requests.RequestException as exc:
             raise ModelError(f"model request failed: {exc}") from exc
+
+    def __call__(self, messages: list[dict]) -> str:
+        # Free tiers rate-limit hard: retry 429/5xx a few times with a capped wait.
+        for attempt in range(self.max_retries + 1):
+            resp = self._post(messages)
+            if resp.status_code not in (429, 500, 502, 503) or attempt == self.max_retries:
+                break
+            retry_after = resp.headers.get("retry-after", "")
+            wait = float(retry_after) if retry_after.isdigit() else self.retry_base * 2 ** attempt
+            time.sleep(min(wait, 30))
         if resp.status_code in (401, 403):
             raise ModelError(f"model endpoint rejected the API key (HTTP {resp.status_code})")
         if resp.status_code == 402:
             raise ModelError("model endpoint says the free credits/quota are used up (HTTP 402)")
+        if resp.status_code == 429:
+            raise ModelError("model endpoint rate limit or daily free quota reached (HTTP 429): "
+                             + resp.text[:200])
         if resp.status_code >= 400:
             raise ModelError(f"model endpoint error HTTP {resp.status_code}: {resp.text[:300]}")
         try:
