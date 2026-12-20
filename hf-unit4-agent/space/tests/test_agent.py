@@ -530,6 +530,28 @@ class TestApp(unittest.TestCase):
             import app
         self.app = app
 
+    def test_zerogpu_check_function_is_decorated_but_not_called(self):
+        import importlib
+        import sys
+        import types
+        decorated, called = [], []
+
+        def gpu(fn):
+            decorated.append(fn.__name__)
+            return lambda *a, **k: called.append(fn.__name__)
+
+        fake_spaces = types.ModuleType("spaces")
+        fake_spaces.GPU = gpu
+        import gradio.oauth
+        with mock.patch.dict(sys.modules, {"spaces": fake_spaces}), \
+                mock.patch.dict(os.environ, {"SYSTEM": "spaces", "SPACE_ID": "tester/unit4-test"}), \
+                mock.patch.multiple(gradio.oauth, OAUTH_CLIENT_ID="test", OAUTH_CLIENT_SECRET="test",
+                                    OAUTH_SCOPES="openid profile",
+                                    OPENID_PROVIDER_URL="https://huggingface.co"):
+            importlib.reload(self.app)
+        self.assertEqual(decorated, ["_zerogpu_startup_check"])
+        self.assertEqual(called, [])
+
     def test_submit_requires_login(self):
         with mock.patch.object(requests, "post", side_effect=AssertionError("POST!")):
             status, table = self.app.run_and_submit_all(None)
