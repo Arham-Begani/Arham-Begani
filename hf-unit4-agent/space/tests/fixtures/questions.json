@@ -1,0 +1,6 @@
+[
+  {"task_id": "fx-arith", "question": "A bakery bakes 37 trays of 24 muffins and throws away 58 muffins. How many muffins are left?", "expected": "830"},
+  {"task_id": "fx-csv", "question": "What is the total number of units across all regions in the attached file?", "local_file": "sales.csv", "expected": "503"},
+  {"task_id": "fx-text", "question": "According to the attached log, on which shelf is the blue lantern?", "local_file": "warehouse_log.txt", "expected": "C4"},
+  {"task_id": "fx-web", "question": "What is the surname of the person who created the Python programming language? Answer with the surname only.", "expected": "van Rossum"}
+]
