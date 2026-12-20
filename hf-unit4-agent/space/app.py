@@ -25,6 +25,20 @@ try:
 except ImportError:  # not on ZeroGPU hardware (e.g. CPU basic or local runs)
     pass
 
+def owner_only_error(profile) -> str | None:
+    """Only the Space owner (or ALLOWED_USERS) may run the agent, because every
+    run spends the owner's model API key. Returns an error message, or None."""
+    if not profile:
+        return "Please Login to Hugging Face with the button."
+    allowed = {u.strip().lower() for u in os.getenv("ALLOWED_USERS", "").split(",") if u.strip()}
+    space_id = os.getenv("SPACE_ID") or ""
+    if not allowed and "/" in space_id:
+        allowed = {space_id.split("/")[0].lower()}  # the Space owner
+    if allowed and profile.username.lower() not in allowed:
+        return "Only the owner of this Space can run the agent (it uses the owner's model API key)."
+    return None
+
+
 def run_and_submit_all( profile: gr.OAuthProfile | None):
     """
     Fetches all questions, runs the Agent on them, submits all answers,
@@ -39,6 +53,8 @@ def run_and_submit_all( profile: gr.OAuthProfile | None):
     else:
         print("User not logged in.")
         return "Please Login to Hugging Face with the button.", None
+    if owner_only_error(profile):
+        return owner_only_error(profile), None
 
     api_url = DEFAULT_API_URL
     questions_url = f"{api_url}/questions"
@@ -133,11 +149,14 @@ def run_and_submit_all( profile: gr.OAuthProfile | None):
 
 
 
-def dry_run(max_questions: float = 3):
+def dry_run(max_questions: float = 3, profile: gr.OAuthProfile | None = None):
     """
     Fetches questions and runs the Agent on the first few, WITHOUT submitting.
     Nothing is sent to /submit, so this never changes your score or the leaderboard.
+    Owner only, because it spends the model API key.
     """
+    if owner_only_error(profile):
+        return owner_only_error(profile), None
     api_url = DEFAULT_API_URL
     try:
         agent = Agent()
@@ -187,7 +206,7 @@ with gr.Blocks() as demo:
         outputs=[status_output, results_table]
     )
 
-    gr.Markdown("---\n**Dry run** (no login needed, never submits, no score recorded)")
+    gr.Markdown("---\n**Dry run** (Space owner only: never submits, no score recorded)")
     dry_count = gr.Number(label="Questions to try", value=3, precision=0, minimum=1, maximum=20)
     dry_button = gr.Button("Dry Run (no submission)")
     dry_button.click(

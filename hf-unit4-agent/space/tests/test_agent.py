@@ -627,6 +627,20 @@ class TestApp(unittest.TestCase):
         self.assertEqual(decorated, ["_zerogpu_startup_check"])
         self.assertEqual(called, [])
 
+    def test_only_space_owner_can_spend_the_key(self):
+        stranger, owner = mock.Mock(username="stranger"), mock.Mock(username="Owner")
+        with mock.patch.dict(os.environ, {"SPACE_ID": "owner/unit4", "ALLOWED_USERS": ""}), \
+                mock.patch.object(self.app, "Agent", side_effect=AssertionError("agent built!")), \
+                mock.patch.object(requests, "post", side_effect=AssertionError("POST!")), \
+                mock.patch.object(requests, "get", side_effect=AssertionError("GET!")):
+            for fn in (lambda p: self.app.run_and_submit_all(p), lambda p: self.app.dry_run(3, p)):
+                self.assertIn("Only the owner", fn(stranger)[0])
+                self.assertIn("Please Login", fn(None)[0])
+            self.assertIsNone(self.app.owner_only_error(owner))  # case-insensitive match
+        with mock.patch.dict(os.environ, {"SPACE_ID": "owner/unit4", "ALLOWED_USERS": "friend"}):
+            self.assertIsNone(self.app.owner_only_error(mock.Mock(username="friend")))
+            self.assertIsNotNone(self.app.owner_only_error(owner))
+
     def test_submit_requires_login(self):
         with mock.patch.object(requests, "post", side_effect=AssertionError("POST!")):
             status, table = self.app.run_and_submit_all(None)
@@ -638,7 +652,7 @@ class TestApp(unittest.TestCase):
                 mock.patch.object(requests, "post", side_effect=AssertionError("POST!")), \
                 mock.patch.object(requests, "get", side_effect=AssertionError("GET!")):
             status, _ = self.app.run_and_submit_all(profile)
-            dry_status, _ = self.app.dry_run(2)
+            dry_status, _ = self.app.dry_run(2, profile)
         self.assertIn("Error initializing agent", status)
         self.assertIn("MODEL_API_KEY", status)
         self.assertIn("MODEL_API_KEY", dry_status)
@@ -655,11 +669,12 @@ class TestApp(unittest.TestCase):
         real_get = requests.get
         with LocalServer(routes) as srv, \
                 mock.patch.object(self.app, "DEFAULT_API_URL", srv.url), \
+                mock.patch.dict(os.environ, {"SPACE_ID": "owner/unit4"}), \
                 mock.patch.object(self.app, "Agent", lambda: Agent(model=fake_model)), \
                 mock.patch.object(requests, "get",
                                   lambda url, **kw: local_session().get(url, **kw)), \
                 mock.patch.object(requests, "post", side_effect=AssertionError("POST!")):
-            status, table = self.app.dry_run(3)
+            status, table = self.app.dry_run(3, mock.Mock(username="Owner"))
             methods = {r[0] for r in srv.handler.requests_seen}
         self.assertIs(requests.get, real_get)
         self.assertIn("Nothing was submitted", status)

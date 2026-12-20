@@ -1,4 +1,4 @@
-From de7c3d8c48695bea08ad21275495f91f61bf6ff3 Mon Sep 17 00:00:00 2001
+From 499b38d4e4bd6d1fca6581c985a174303a408325 Mon Sep 17 00:00:00 2001
 From: unit4-agent <unit4-agent@users.noreply.huggingface.co>
 Date: Sun, 20 Dec 2026 06:56:31 +0000
 Subject: [PATCH] Replace placeholder with small tool-using agent; add
@@ -8,17 +8,17 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01VCTjcGPmuuPGbviZshW73J
 ---
  .gitignore                       |   3 +
- AGENT.md                         |  26 ++
+ AGENT.md                         |  27 ++
  agent.py                         | 687 +++++++++++++++++++++++++++++++
- app.py                           |  81 ++--
+ app.py                           | 100 +++--
  dry_run.py                       |  81 ++++
  requirements.txt                 |   4 +-
  tests/__init__.py                |   0
  tests/fixtures/questions.json    |   6 +
  tests/fixtures/sales.csv         |   5 +
  tests/fixtures/warehouse_log.txt |   5 +
- tests/test_agent.py              | 671 ++++++++++++++++++++++++++++++
- 11 files changed, 1540 insertions(+), 29 deletions(-)
+ tests/test_agent.py              | 686 ++++++++++++++++++++++++++++++
+ 11 files changed, 1575 insertions(+), 29 deletions(-)
  create mode 100644 .gitignore
  create mode 100644 AGENT.md
  create mode 100644 agent.py
@@ -40,10 +40,10 @@ index 0000000..b6cf5f0
 +.env
 diff --git a/AGENT.md b/AGENT.md
 new file mode 100644
-index 0000000..61cae50
+index 0000000..8cdbe41
 --- /dev/null
 +++ b/AGENT.md
-@@ -0,0 +1,26 @@
+@@ -0,0 +1,27 @@
 +# Unit 4 agent: how it works
 +
 +- `agent.py`: the agent. One OpenAI-compatible chat model, a safe calculator,
@@ -61,6 +61,7 @@ index 0000000..61cae50
 +| Name | Kind | Required | Default |
 +|---|---|---|---|
 +| `MODEL_API_KEY` *or* `HF_TOKEN` | Secret | yes | none |
++| `ALLOWED_USERS` | Variable | no | only the Space owner may run the agent |
 +| `MODEL_ID` | Variable | no | `meta-llama/Llama-3.3-70B-Instruct` |
 +| `MODEL_BASE_URL` | Variable | no | `https://router.huggingface.co/v1` |
 +| `MODEL_TIMEOUT`, `TOOL_TIMEOUT`, `QUESTION_TIMEOUT`, `MAX_STEPS`, `MODEL_MAX_TOKENS` | Variable | no | 60, 20, 240, 8, 2048 |
@@ -764,10 +765,10 @@ index 0000000..b44ac44
 +                                    "Submitted Answer": f"AGENT ERROR: {exc}"})
 +    return results_log, answers_payload
 diff --git a/app.py b/app.py
-index ffd281b..558bb73 100644
+index ffd281b..cb7efcc 100644
 --- a/app.py
 +++ b/app.py
-@@ -8,20 +8,26 @@ import pandas as pd
+@@ -8,20 +8,40 @@ import pandas as pd
  # --- Constants ---
  DEFAULT_API_URL = "https://agents-course-unit4-scoring.hf.space"
  
@@ -797,6 +798,20 @@ index ffd281b..558bb73 100644
 +        return None
 +except ImportError:  # not on ZeroGPU hardware (e.g. CPU basic or local runs)
 +    pass
++
++def owner_only_error(profile) -> str | None:
++    """Only the Space owner (or ALLOWED_USERS) may run the agent, because every
++    run spends the owner's model API key. Returns an error message, or None."""
++    if not profile:
++        return "Please Login to Hugging Face with the button."
++    allowed = {u.strip().lower() for u in os.getenv("ALLOWED_USERS", "").split(",") if u.strip()}
++    space_id = os.getenv("SPACE_ID") or ""
++    if not allowed and "/" in space_id:
++        allowed = {space_id.split("/")[0].lower()}  # the Space owner
++    if allowed and profile.username.lower() not in allowed:
++        return "Only the owner of this Space can run the agent (it uses the owner's model API key)."
++    return None
++
  
  def run_and_submit_all( profile: gr.OAuthProfile | None):
      """
@@ -805,7 +820,16 @@ index ffd281b..558bb73 100644
      and displays the results.
      """
      # --- Determine HF Space Runtime URL and Repo URL ---
-@@ -40,7 +46,7 @@ def run_and_submit_all( profile: gr.OAuthProfile | None):
+@@ -33,6 +53,8 @@ def run_and_submit_all( profile: gr.OAuthProfile | None):
+     else:
+         print("User not logged in.")
+         return "Please Login to Hugging Face with the button.", None
++    if owner_only_error(profile):
++        return owner_only_error(profile), None
+ 
+     api_url = DEFAULT_API_URL
+     questions_url = f"{api_url}/questions"
+@@ -40,7 +62,7 @@ def run_and_submit_all( profile: gr.OAuthProfile | None):
  
      # 1. Instantiate Agent ( modify this part to create your agent)
      try:
@@ -814,7 +838,7 @@ index ffd281b..558bb73 100644
      except Exception as e:
          print(f"Error instantiating agent: {e}")
          return f"Error initializing agent: {e}", None
-@@ -69,23 +75,9 @@ def run_and_submit_all( profile: gr.OAuthProfile | None):
+@@ -69,23 +91,9 @@ def run_and_submit_all( profile: gr.OAuthProfile | None):
          print(f"An unexpected error occurred fetching questions: {e}")
          return f"An unexpected error occurred fetching questions: {e}", None
  
@@ -840,16 +864,19 @@ index ffd281b..558bb73 100644
  
      if not answers_payload:
          print("Agent did not produce any answers to submit.")
-@@ -140,6 +132,30 @@ def run_and_submit_all( profile: gr.OAuthProfile | None):
+@@ -140,6 +148,33 @@ def run_and_submit_all( profile: gr.OAuthProfile | None):
          return status_message, results_df
  
  
 +
-+def dry_run(max_questions: float = 3):
++def dry_run(max_questions: float = 3, profile: gr.OAuthProfile | None = None):
 +    """
 +    Fetches questions and runs the Agent on the first few, WITHOUT submitting.
 +    Nothing is sent to /submit, so this never changes your score or the leaderboard.
++    Owner only, because it spends the model API key.
 +    """
++    if owner_only_error(profile):
++        return owner_only_error(profile), None
 +    api_url = DEFAULT_API_URL
 +    try:
 +        agent = Agent()
@@ -871,11 +898,11 @@ index ffd281b..558bb73 100644
  # --- Build Gradio Interface using Blocks ---
  with gr.Blocks() as demo:
      gr.Markdown("# Basic Agent Evaluation Runner")
-@@ -171,6 +187,15 @@ with gr.Blocks() as demo:
+@@ -171,6 +206,15 @@ with gr.Blocks() as demo:
          outputs=[status_output, results_table]
      )
  
-+    gr.Markdown("---\n**Dry run** (no login needed, never submits, no score recorded)")
++    gr.Markdown("---\n**Dry run** (Space owner only: never submits, no score recorded)")
 +    dry_count = gr.Number(label="Questions to try", value=3, precision=0, minimum=1, maximum=20)
 +    dry_button = gr.Button("Dry Run (no submission)")
 +    dry_button.click(
@@ -1024,10 +1051,10 @@ index 0000000..fcae962
 +- Restocked green umbrellas on shelf D1.
 diff --git a/tests/test_agent.py b/tests/test_agent.py
 new file mode 100644
-index 0000000..014c529
+index 0000000..5b843e6
 --- /dev/null
 +++ b/tests/test_agent.py
-@@ -0,0 +1,671 @@
+@@ -0,0 +1,686 @@
 +"""Tests for the Unit 4 agent. Run: python -m unittest -v
 +
 +All fixtures are original. The model is either a scripted fake or a local fake
@@ -1657,6 +1684,20 @@ index 0000000..014c529
 +        self.assertEqual(decorated, ["_zerogpu_startup_check"])
 +        self.assertEqual(called, [])
 +
++    def test_only_space_owner_can_spend_the_key(self):
++        stranger, owner = mock.Mock(username="stranger"), mock.Mock(username="Owner")
++        with mock.patch.dict(os.environ, {"SPACE_ID": "owner/unit4", "ALLOWED_USERS": ""}), \
++                mock.patch.object(self.app, "Agent", side_effect=AssertionError("agent built!")), \
++                mock.patch.object(requests, "post", side_effect=AssertionError("POST!")), \
++                mock.patch.object(requests, "get", side_effect=AssertionError("GET!")):
++            for fn in (lambda p: self.app.run_and_submit_all(p), lambda p: self.app.dry_run(3, p)):
++                self.assertIn("Only the owner", fn(stranger)[0])
++                self.assertIn("Please Login", fn(None)[0])
++            self.assertIsNone(self.app.owner_only_error(owner))  # case-insensitive match
++        with mock.patch.dict(os.environ, {"SPACE_ID": "owner/unit4", "ALLOWED_USERS": "friend"}):
++            self.assertIsNone(self.app.owner_only_error(mock.Mock(username="friend")))
++            self.assertIsNotNone(self.app.owner_only_error(owner))
++
 +    def test_submit_requires_login(self):
 +        with mock.patch.object(requests, "post", side_effect=AssertionError("POST!")):
 +            status, table = self.app.run_and_submit_all(None)
@@ -1668,7 +1709,7 @@ index 0000000..014c529
 +                mock.patch.object(requests, "post", side_effect=AssertionError("POST!")), \
 +                mock.patch.object(requests, "get", side_effect=AssertionError("GET!")):
 +            status, _ = self.app.run_and_submit_all(profile)
-+            dry_status, _ = self.app.dry_run(2)
++            dry_status, _ = self.app.dry_run(2, profile)
 +        self.assertIn("Error initializing agent", status)
 +        self.assertIn("MODEL_API_KEY", status)
 +        self.assertIn("MODEL_API_KEY", dry_status)
@@ -1685,11 +1726,12 @@ index 0000000..014c529
 +        real_get = requests.get
 +        with LocalServer(routes) as srv, \
 +                mock.patch.object(self.app, "DEFAULT_API_URL", srv.url), \
++                mock.patch.dict(os.environ, {"SPACE_ID": "owner/unit4"}), \
 +                mock.patch.object(self.app, "Agent", lambda: Agent(model=fake_model)), \
 +                mock.patch.object(requests, "get",
 +                                  lambda url, **kw: local_session().get(url, **kw)), \
 +                mock.patch.object(requests, "post", side_effect=AssertionError("POST!")):
-+            status, table = self.app.dry_run(3)
++            status, table = self.app.dry_run(3, mock.Mock(username="Owner"))
 +            methods = {r[0] for r in srv.handler.requests_seen}
 +        self.assertIs(requests.get, real_get)
 +        self.assertIn("Nothing was submitted", status)

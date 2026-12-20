@@ -15,6 +15,7 @@
 | Name | Kind | Required | Default |
 |---|---|---|---|
 | `MODEL_API_KEY` *or* `HF_TOKEN` | Secret | yes | none |
+| `ALLOWED_USERS` | Variable | no | only the Space owner may run the agent |
 | `MODEL_ID` | Variable | no | `meta-llama/Llama-3.3-70B-Instruct` |
 | `MODEL_BASE_URL` | Variable | no | `https://router.huggingface.co/v1` |
 | `MODEL_TIMEOUT`, `TOOL_TIMEOUT`, `QUESTION_TIMEOUT`, `MAX_STEPS`, `MODEL_MAX_TOKENS` | Variable | no | 60, 20, 240, 8, 2048 |
