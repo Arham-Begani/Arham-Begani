@@ -97,6 +97,7 @@ Historical landings, manually verified against upstream commits. These receipts 
 
 | Project | Contribution | Status |
 | --- | --- | --- |
+| [bokeh](https://github.com/bokeh/bokeh) | [Fix ContourColorBar orientation changes after rendering · #15987](https://github.com/bokeh/bokeh/pull/15987) | Open |
 | [iggy](https://github.com/apache/iggy) | [feat(node): expose client lifecycle events through on and once · #4552](https://github.com/apache/iggy/pull/4552) | Open |
 | [biome](https://github.com/biomejs/biome) | [fix(lint/useMathMinMax): treat Math.min/max calls as repeatable and flatten nested fixes · #13793](https://github.com/biomejs/biome/pull/13793) | Open |
 | [tiptap](https://github.com/ueberdosis/tiptap) | [fix(extension-bubble-menu): hide menu when focus leaves menu element · #9064](https://github.com/ueberdosis/tiptap/pull/9064) | Open |
@@ -119,7 +120,6 @@ Historical landings, manually verified against upstream commits. These receipts 
 | [excalidraw](https://github.com/excalidraw/excalidraw) | [fix(app): show recovery instructions when the editor cannot load · #12668](https://github.com/excalidraw/excalidraw/pull/12668) | Open |
 | [recharts](https://github.com/recharts/recharts) | [fix(Text): measure text in px when fontSize is a unitless number · #8470](https://github.com/recharts/recharts/pull/8470) | Open |
 | [recharts](https://github.com/recharts/recharts) | [fix(Text): do not put a space before the truncation ellipsis · #8471](https://github.com/recharts/recharts/pull/8471) | Open |
-| [bokeh](https://github.com/bokeh/bokeh) | [Fix ContourColorBar orientation changes after rendering · #15987](https://github.com/bokeh/bokeh/pull/15987) | Open |
 | [cascadeflow](https://github.com/lemony-ai/cascadeflow) | [fix: compute median streaming confidence for even token counts · #214](https://github.com/lemony-ai/cascadeflow/pull/214) | Open |
 | [cascadeflow](https://github.com/lemony-ai/cascadeflow) | [fix: replace retired Haiku drafters in domain presets · #212](https://github.com/lemony-ai/cascadeflow/pull/212) | Open |
 | [prettier](https://github.com/prettier/prettier) | [Fix unstable comments before generic function type parameters · #20374](https://github.com/prettier/prettier/pull/20374) | Open |
