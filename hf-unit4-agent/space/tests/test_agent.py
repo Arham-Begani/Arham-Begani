@@ -319,8 +319,24 @@ class TestTimeouts(unittest.TestCase):
             start = time.monotonic()
             with self.assertRaises(ModelError) as ctx:
                 model([{"role": "user", "content": "hi"}])
-            self.assertLess(time.monotonic() - start, 2.5)
+            self.assertLess(time.monotonic() - start, 3.5)  # two 0.5 s attempts, not a hang
             self.assertIn("timed out", str(ctx.exception))
+            self.assertEqual(len(srv.handler.requests_seen), 2)
+
+    def test_slow_model_call_is_retried_once(self):
+        ok = json.dumps({"choices": [{"message": {"content": '{"final_answer": "ok"}'}}]}).encode()
+        delays = iter([3, 0])  # first call hangs past the timeout, the retry is fast
+        with LocalServer({"/v1/chat/completions": (200, "application/json", ok, 0)}) as srv:
+            real_serve = srv.handler._serve
+
+            def serve(handler, body_in=None, _real=real_serve):
+                time.sleep(next(delays, 0))
+                return _real(handler, body_in)
+
+            srv.handler._serve = serve
+            model = ChatModel(model_id="m", base_url=srv.url + "/v1", api_key="k",
+                              timeout=0.5, session=local_session())
+            self.assertEqual(model([{"role": "user", "content": "hi"}]), '{"final_answer": "ok"}')
 
     def test_web_requests_have_timeouts(self):
         self.assertEqual(agent_mod.HTTP_TIMEOUT, (5, 15))
@@ -518,7 +534,25 @@ class TestWebSafety(unittest.TestCase):
 
 @unittest.skipUnless(wikipedia_reachable(), "Wikipedia not reachable")
 class TestWebLive(unittest.TestCase):
-    """[network] Real read-only lookups against public Wikipedia."""
+    """[network] Real read-only lookups against public Wikipedia.
+
+    Wikipedia sometimes rate-limits shared IPs (HTTP 429); that is the network,
+    not the code, so those tests skip instead of failing.
+    """
+
+    def run(self, result=None):
+        original = getattr(self, self._testMethodName)
+
+        def guarded(*a, **k):
+            try:
+                return original(*a, **k)
+            except requests.HTTPError as exc:
+                if exc.response is not None and exc.response.status_code == 429:
+                    self.skipTest("Wikipedia rate-limited this IP (HTTP 429)")
+                raise
+
+        setattr(self, self._testMethodName, guarded)
+        return super().run(result)
 
     def test_wikipedia_search(self):
         out = WebTools().wikipedia_search("Python programming language creator")

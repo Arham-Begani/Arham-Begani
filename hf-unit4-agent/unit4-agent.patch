@@ -1,4 +1,4 @@
-From 65c98902b114b262defbb19844cc80f2e0e885bb Mon Sep 17 00:00:00 2001
+From de7c3d8c48695bea08ad21275495f91f61bf6ff3 Mon Sep 17 00:00:00 2001
 From: unit4-agent <unit4-agent@users.noreply.huggingface.co>
 Date: Sun, 20 Dec 2026 06:56:31 +0000
 Subject: [PATCH] Replace placeholder with small tool-using agent; add
@@ -9,7 +9,7 @@ Claude-Session: https://claude.ai/code/session_01VCTjcGPmuuPGbviZshW73J
 ---
  .gitignore                       |   3 +
  AGENT.md                         |  26 ++
- agent.py                         | 675 +++++++++++++++++++++++++++++++
+ agent.py                         | 687 +++++++++++++++++++++++++++++++
  app.py                           |  81 ++--
  dry_run.py                       |  81 ++++
  requirements.txt                 |   4 +-
@@ -17,8 +17,8 @@ Claude-Session: https://claude.ai/code/session_01VCTjcGPmuuPGbviZshW73J
  tests/fixtures/questions.json    |   6 +
  tests/fixtures/sales.csv         |   5 +
  tests/fixtures/warehouse_log.txt |   5 +
- tests/test_agent.py              | 637 +++++++++++++++++++++++++++++
- 11 files changed, 1494 insertions(+), 29 deletions(-)
+ tests/test_agent.py              | 671 ++++++++++++++++++++++++++++++
+ 11 files changed, 1540 insertions(+), 29 deletions(-)
  create mode 100644 .gitignore
  create mode 100644 AGENT.md
  create mode 100644 agent.py
@@ -72,10 +72,10 @@ index 0000000..61cae50
 +retried up to 4 times with capped waits.
 diff --git a/agent.py b/agent.py
 new file mode 100644
-index 0000000..2a23232
+index 0000000..b44ac44
 --- /dev/null
 +++ b/agent.py
-@@ -0,0 +1,675 @@
+@@ -0,0 +1,687 @@
 +"""A small tool-using agent for the Hugging Face Agents Course, Unit 4.
 +
 +One configurable chat model (any OpenAI-compatible /chat/completions endpoint),
@@ -91,7 +91,7 @@ index 0000000..2a23232
 +    MODEL_API_KEY   API key for the model endpoint (falls back to HF_TOKEN)
 +    MODEL_ID        model name           (default: meta-llama/Llama-3.3-70B-Instruct)
 +    MODEL_BASE_URL  OpenAI-compatible base URL (default: https://router.huggingface.co/v1)
-+    MODEL_TIMEOUT, TOOL_TIMEOUT, QUESTION_TIMEOUT (seconds), MAX_STEPS, MODEL_MAX_TOKENS
++    MODEL_TIMEOUT (per model call, retried once), TOOL_TIMEOUT, QUESTION_TIMEOUT (seconds), MAX_STEPS, MODEL_MAX_TOKENS
 +"""
 +
 +from __future__ import annotations
@@ -147,6 +147,10 @@ index 0000000..2a23232
 +
 +class ModelError(RuntimeError):
 +    """The model endpoint failed, timed out or returned something unusable."""
++
++
++class ModelTimeout(ModelError):
++    """One model request took longer than MODEL_TIMEOUT."""
 +
 +
 +# ---------------------------------------------------------------------------
@@ -524,7 +528,8 @@ index 0000000..2a23232
 +            raise MissingCredentialsError(
 +                "No model API key found. Set the Space Secret MODEL_API_KEY "
 +                "(or HF_TOKEN for the Hugging Face router) and restart the Space.")
-+        self.timeout = timeout or _env_float("MODEL_TIMEOUT", 60)
++        self.timeout = timeout or _env_float("MODEL_TIMEOUT", 90)
++        self.timeout_retries = 1
 +        self.max_tokens = int(_env_float("MODEL_MAX_TOKENS", 2048))
 +        self.max_retries = 4
 +        self.retry_base = 2.0  # seconds; doubles each retry, each wait capped at 30 s
@@ -539,14 +544,21 @@ index 0000000..2a23232
 +                      "temperature": 0, "max_tokens": self.max_tokens},
 +                timeout=(5, self.timeout))
 +        except requests.Timeout as exc:
-+            raise ModelError(f"model request timed out after {self.timeout}s") from exc
++            raise ModelTimeout(f"model request timed out after {self.timeout}s") from exc
 +        except requests.RequestException as exc:
 +            raise ModelError(f"model request failed: {exc}") from exc
 +
 +    def __call__(self, messages: list[dict]) -> str:
 +        # Free tiers rate-limit hard: retry 429/5xx a few times with a capped wait.
++        timeouts = 0
 +        for attempt in range(self.max_retries + 1):
-+            resp = self._post(messages)
++            try:
++                resp = self._post(messages)
++            except ModelTimeout:
++                timeouts += 1
++                if timeouts > self.timeout_retries:
++                    raise
++                continue  # free endpoints are sometimes slow: try the same call once more
 +            if resp.status_code not in (429, 500, 502, 503) or attempt == self.max_retries:
 +                break
 +            retry_after = resp.headers.get("retry-after", "")
@@ -1012,10 +1024,10 @@ index 0000000..fcae962
 +- Restocked green umbrellas on shelf D1.
 diff --git a/tests/test_agent.py b/tests/test_agent.py
 new file mode 100644
-index 0000000..fc39c5d
+index 0000000..014c529
 --- /dev/null
 +++ b/tests/test_agent.py
-@@ -0,0 +1,637 @@
+@@ -0,0 +1,671 @@
 +"""Tests for the Unit 4 agent. Run: python -m unittest -v
 +
 +All fixtures are original. The model is either a scripted fake or a local fake
@@ -1337,8 +1349,24 @@ index 0000000..fc39c5d
 +            start = time.monotonic()
 +            with self.assertRaises(ModelError) as ctx:
 +                model([{"role": "user", "content": "hi"}])
-+            self.assertLess(time.monotonic() - start, 2.5)
++            self.assertLess(time.monotonic() - start, 3.5)  # two 0.5 s attempts, not a hang
 +            self.assertIn("timed out", str(ctx.exception))
++            self.assertEqual(len(srv.handler.requests_seen), 2)
++
++    def test_slow_model_call_is_retried_once(self):
++        ok = json.dumps({"choices": [{"message": {"content": '{"final_answer": "ok"}'}}]}).encode()
++        delays = iter([3, 0])  # first call hangs past the timeout, the retry is fast
++        with LocalServer({"/v1/chat/completions": (200, "application/json", ok, 0)}) as srv:
++            real_serve = srv.handler._serve
++
++            def serve(handler, body_in=None, _real=real_serve):
++                time.sleep(next(delays, 0))
++                return _real(handler, body_in)
++
++            srv.handler._serve = serve
++            model = ChatModel(model_id="m", base_url=srv.url + "/v1", api_key="k",
++                              timeout=0.5, session=local_session())
++            self.assertEqual(model([{"role": "user", "content": "hi"}]), '{"final_answer": "ok"}')
 +
 +    def test_web_requests_have_timeouts(self):
 +        self.assertEqual(agent_mod.HTTP_TIMEOUT, (5, 15))
@@ -1536,7 +1564,25 @@ index 0000000..fc39c5d
 +
 +@unittest.skipUnless(wikipedia_reachable(), "Wikipedia not reachable")
 +class TestWebLive(unittest.TestCase):
-+    """[network] Real read-only lookups against public Wikipedia."""
++    """[network] Real read-only lookups against public Wikipedia.
++
++    Wikipedia sometimes rate-limits shared IPs (HTTP 429); that is the network,
++    not the code, so those tests skip instead of failing.
++    """
++
++    def run(self, result=None):
++        original = getattr(self, self._testMethodName)
++
++        def guarded(*a, **k):
++            try:
++                return original(*a, **k)
++            except requests.HTTPError as exc:
++                if exc.response is not None and exc.response.status_code == 429:
++                    self.skipTest("Wikipedia rate-limited this IP (HTTP 429)")
++                raise
++
++        setattr(self, self._testMethodName, guarded)
++        return super().run(result)
 +
 +    def test_wikipedia_search(self):
 +        out = WebTools().wikipedia_search("Python programming language creator")
