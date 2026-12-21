@@ -10,8 +10,8 @@
 </div>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=e1dfd865">
-  <img alt="3681 contributions in the last year" src="out/hero-light.svg?v=13400561">
+  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=ab170293">
+  <img alt="3681 contributions in the last year" src="out/hero-light.svg?v=680e1e35">
 </picture>
 
 <p align="center"><a href="https://forze.in">forze.in</a> &nbsp;·&nbsp; <a href="https://linkedin.com/in/arhambegani">linkedin</a></p>
@@ -103,8 +103,6 @@ Historical landings, manually verified against upstream commits. These receipts 
 | [tiptap](https://github.com/ueberdosis/tiptap) | [fix(extension-bubble-menu): hide menu when focus leaves menu element · #9064](https://github.com/ueberdosis/tiptap/pull/9064) | Open |
 | [orm](https://github.com/prisma/orm) | [fix(postgis): encode empty geometries as EMPTY in EWKT · #31505](https://github.com/prisma/orm/pull/31505) | Open |
 | [std](https://github.com/denoland/std) | [fix(json): split top-level numbers on JSON whitespace · #7402](https://github.com/denoland/std/pull/7402) | Open |
-| [vite](https://github.com/vitejs/vite) | [fix(resolve): prefer tsconfig paths over package.json imports when resolve.tsconfigPaths is enabled · #24507](https://github.com/vitejs/vite/pull/24507) | Open |
-| [vite](https://github.com/vitejs/vite) | [fix(ssr): throw parse error on undeclared local exports · #24508](https://github.com/vitejs/vite/pull/24508) | Open |
 | [napari](https://github.com/napari/napari) | [Add rgb\_axis to display RGB and RGBA images as a single layer · #10042](https://github.com/napari/napari/pull/10042) | Open |
 | [petl](https://github.com/petl-developers/petl) | [Reject out-of-range negative field indexes in search and searchcomplement · #936](https://github.com/petl-developers/petl/pull/936) | Open |
 | [mne-python](https://github.com/mne-tools/mne-python) | [Align complex Welch coefficient scaling with multitaper · #14574](https://github.com/mne-tools/mne-python/pull/14574) | Open |
@@ -130,10 +128,12 @@ Historical landings, manually verified against upstream commits. These receipts 
 | [vite](https://github.com/vitejs/vite) | [fix(optimizer): preserve explicit asset queries in dependencies (fix #20285) · #23962](https://github.com/vitejs/vite/pull/23962) | Open |
 
 <details>
-<summary>Closed without merging · 12</summary>
+<summary>Closed without merging · 14</summary>
 
 | Project | Contribution | Status |
 | --- | --- | --- |
+| [vite](https://github.com/vitejs/vite) | [fix(resolve): prefer tsconfig paths over package.json imports when resolve.tsconfigPaths is enabled · #24507](https://github.com/vitejs/vite/pull/24507) | Closed without merge |
+| [vite](https://github.com/vitejs/vite) | [fix(ssr): throw parse error on undeclared local exports · #24508](https://github.com/vitejs/vite/pull/24508) | Closed without merge |
 | [pandas](https://github.com/pandas-dev/pandas) | [BUG: support percent-style float formats for nullable floats in to\_st… · #72205](https://github.com/pandas-dev/pandas/pull/72205) | Closed without merge |
 | [ruff](https://github.com/astral-sh/ruff) | [\[flake8-type-checking\] Check branch dominance in \`quoted-type-alias\` (\`TC008\`) · #32023](https://github.com/astral-sh/ruff/pull/32023) | Closed without merge |
 | [pyrefly](https://github.com/pyrefly-org/pyrefly) | [Semantic tokens quoted annotations · #5801](https://github.com/pyrefly-org/pyrefly/pull/5801) | Closed without merge |
@@ -162,8 +162,8 @@ Historical landings, manually verified against upstream commits. These receipts 
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/heatmap-dark.svg?v=2ae10431">
-  <img alt="174 active days in the last year" src="out/heatmap-light.svg?v=afe29436">
+  <source media="(prefers-color-scheme: dark)" srcset="out/heatmap-dark.svg?v=24718c7e">
+  <img alt="174 active days in the last year" src="out/heatmap-light.svg?v=dcfbf837">
 </picture>
 
 <picture>
