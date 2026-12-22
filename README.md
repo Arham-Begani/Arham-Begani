@@ -10,8 +10,8 @@
 </div>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=ab170293">
-  <img alt="3681 contributions in the last year" src="out/hero-light.svg?v=680e1e35">
+  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=943c39f6">
+  <img alt="3681 contributions in the last year" src="out/hero-light.svg?v=bf817015">
 </picture>
 
 <p align="center"><a href="https://forze.in">forze.in</a> &nbsp;·&nbsp; <a href="https://linkedin.com/in/arhambegani">linkedin</a></p>
@@ -97,8 +97,10 @@ Historical landings, manually verified against upstream commits. These receipts 
 
 | Project | Contribution | Status |
 | --- | --- | --- |
-| [petl](https://github.com/petl-developers/petl) | [Reject out-of-range negative field indexes in search and searchcomplement · #936](https://github.com/petl-developers/petl/pull/936) | Open |
+| [pygments](https://github.com/pygments/pygments) | [Go: recognize hexadecimal floating-point and imaginary literals · #3586](https://github.com/pygments/pygments/pull/3586) | Open |
+| [pygments](https://github.com/pygments/pygments) | [Recognize regular expression literals in the Vala lexer · #3497](https://github.com/pygments/pygments/pull/3497) | Open |
 | [iggy](https://github.com/apache/iggy) | [feat(node): expose client lifecycle events through on and once · #4552](https://github.com/apache/iggy/pull/4552) | Open |
+| [petl](https://github.com/petl-developers/petl) | [Reject out-of-range negative field indexes in search and searchcomplement · #936](https://github.com/petl-developers/petl/pull/936) | Open |
 | [bokeh](https://github.com/bokeh/bokeh) | [Fix ContourColorBar orientation changes after rendering · #15987](https://github.com/bokeh/bokeh/pull/15987) | Open |
 | [biome](https://github.com/biomejs/biome) | [fix(lint/useMathMinMax): treat Math.min/max calls as repeatable and flatten nested fixes · #13793](https://github.com/biomejs/biome/pull/13793) | Open |
 | [tiptap](https://github.com/ueberdosis/tiptap) | [fix(extension-bubble-menu): hide menu when focus leaves menu element · #9064](https://github.com/ueberdosis/tiptap/pull/9064) | Open |
@@ -110,7 +112,6 @@ Historical landings, manually verified against upstream commits. These receipts 
 | [napari](https://github.com/napari/napari) | [Display channel-first RGB images as a single layer · #9945](https://github.com/napari/napari/pull/9945) | Open |
 | [pytest-timeout](https://github.com/pytest-dev/pytest-timeout) | [Document every timeout marker argument and Settings field · #237](https://github.com/pytest-dev/pytest-timeout/pull/237) | Open |
 | [deno](https://github.com/denoland/deno) | [fix(ext/http): honor Connection: close in HTTP/1 responses · #37067](https://github.com/denoland/deno/pull/37067) | Open |
-| [pygments](https://github.com/pygments/pygments) | [Go: recognize hexadecimal floating-point and imaginary literals · #3586](https://github.com/pygments/pygments/pull/3586) | Open |
 | [pytest-timeout](https://github.com/pytest-dev/pytest-timeout) | [Reject non-finite test and session timeouts · #236](https://github.com/pytest-dev/pytest-timeout/pull/236) | Open |
 | [pytest-timeout](https://github.com/pytest-dev/pytest-timeout) | [Show the configured session timeout in the pytest header · #235](https://github.com/pytest-dev/pytest-timeout/pull/235) | Open |
 | [petl](https://github.com/petl-developers/petl) | [Check installed wheel and sdist versions in packaging CI · #931](https://github.com/petl-developers/petl/pull/931) | Open |
@@ -121,7 +122,6 @@ Historical landings, manually verified against upstream commits. These receipts 
 | [cascadeflow](https://github.com/lemony-ai/cascadeflow) | [fix: compute median streaming confidence for even token counts · #214](https://github.com/lemony-ai/cascadeflow/pull/214) | Open |
 | [cascadeflow](https://github.com/lemony-ai/cascadeflow) | [fix: replace retired Haiku drafters in domain presets · #212](https://github.com/lemony-ai/cascadeflow/pull/212) | Open |
 | [prettier](https://github.com/prettier/prettier) | [Fix unstable comments before generic function type parameters · #20374](https://github.com/prettier/prettier/pull/20374) | Open |
-| [pygments](https://github.com/pygments/pygments) | [Recognize regular expression literals in the Vala lexer · #3497](https://github.com/pygments/pygments/pull/3497) | Open |
 | [xarray](https://github.com/pydata/xarray) | [Document map\_over\_datasets callback outputs · #11931](https://github.com/pydata/xarray/pull/11931) | Open |
 | [agent-control-standard](https://github.com/GenAI-Security-Project/agent-control-standard) | [refimpl: add first-stage Rust AGT Guardian · #187](https://github.com/GenAI-Security-Project/agent-control-standard/pull/187) | Open |
 | [llama_index](https://github.com/run-llama/llama_index) | [fix(core): repair streamed partial JSON inside arrays and escaped strings · #23470](https://github.com/run-llama/llama_index/pull/23470) | Open |
@@ -157,13 +157,13 @@ Historical landings, manually verified against upstream commits. These receipts 
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/stats-dark.svg?v=bf379975">
-  <img alt="language and repository stats" src="out/stats-light.svg?v=bc7dbfad">
+  <source media="(prefers-color-scheme: dark)" srcset="out/stats-dark.svg?v=89e96d1e">
+  <img alt="language and repository stats" src="out/stats-light.svg?v=1be7467d">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/heatmap-dark.svg?v=24718c7e">
-  <img alt="174 active days in the last year" src="out/heatmap-light.svg?v=dcfbf837">
+  <source media="(prefers-color-scheme: dark)" srcset="out/heatmap-dark.svg?v=6359c81e">
+  <img alt="174 active days in the last year" src="out/heatmap-light.svg?v=2a283536">
 </picture>
 
 <picture>
