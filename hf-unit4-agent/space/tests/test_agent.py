@@ -419,6 +419,61 @@ class TestModelClientHTTP(unittest.TestCase):
             self.assertIn("rate limit or daily free quota", str(ctx.exception))
             self.assertEqual(len(srv.handler.requests_seen), model.max_retries + 1)
 
+    def _sequence_server(self, bodies):
+        """Local endpoint returning the given JSON bodies in order (HTTP 200)."""
+        bodies = iter(bodies)
+        seen = []
+
+        def respond(body_in):
+            seen.append(json.loads(body_in))
+            return json.dumps(next(bodies)).encode()
+
+        return LocalServer({"/v1/chat/completions": (200, "application/json", respond, 0)}), seen
+
+    def _model(self, srv):
+        return ChatModel(model_id="m", base_url=srv.url + "/v1", api_key="k",
+                         session=local_session())
+
+    def test_empty_reply_from_token_limit_retries_with_more_room(self):
+        server, seen = self._sequence_server([
+            {"choices": [{"message": {"role": "assistant"}, "finish_reason": "length"}]},
+            {"choices": [{"message": {"content": '{"final_answer": "7"}'}, "finish_reason": "stop"}]},
+        ])
+        with server as srv:
+            self.assertEqual(self._model(srv)([{"role": "user", "content": "q"}]), '{"final_answer": "7"}')
+        self.assertEqual([b["max_tokens"] for b in seen], [2048, 4096])
+
+    def test_content_as_list_of_parts(self):
+        server, _ = self._sequence_server([
+            {"choices": [{"message": {"content": [{"type": "text", "text": '{"final_'},
+                                                  {"type": "text", "text": 'answer": "x"}'}]}}]}])
+        with server as srv:
+            self.assertEqual(self._model(srv)([{"role": "user", "content": "q"}]), '{"final_answer": "x"}')
+
+    def test_no_choices_gives_a_diagnosable_error(self):
+        blocked = {"promptFeedback": {"blockReason": "OTHER"}}
+        server, seen = self._sequence_server([blocked, blocked, blocked])
+        with server as srv:
+            with self.assertRaises(ModelError) as ctx:
+                self._model(srv)([{"role": "user", "content": "q"}])
+        self.assertIn("no choices", str(ctx.exception))
+        self.assertIn("blockReason", str(ctx.exception))
+        self.assertEqual(len(seen), 3)
+
+    def test_safety_block_returns_empty_without_repeating(self):
+        server, seen = self._sequence_server([
+            {"choices": [{"message": {"content": None}, "finish_reason": "content_filter"}]}])
+        with server as srv:
+            self.assertEqual(self._model(srv)([{"role": "user", "content": "q"}]), "")
+        self.assertEqual(len(seen), 1)
+
+    def test_agent_survives_an_empty_reply(self):
+        model = ScriptedModel("", '{"final_answer": "ok"}')
+        self.assertEqual(Agent(model=model)("q"), "ok")
+        second_call = model.calls[1]
+        self.assertFalse(any(m["role"] == "assistant" and not m["content"] for m in second_call))
+        self.assertIn("last reply was empty", second_call[-1]["content"])
+
     def test_auth_and_quota_errors(self):
         for status, phrase in ((401, "rejected the API key"), (402, "credits/quota")):
             with LocalServer({"/v1/chat/completions": (status, "application/json", b"{}", 0)}) as srv:

@@ -1,4 +1,4 @@
-From 499b38d4e4bd6d1fca6581c985a174303a408325 Mon Sep 17 00:00:00 2001
+From abb6ae63833cb49247e3f6ae387fb0203acd0fdd Mon Sep 17 00:00:00 2001
 From: unit4-agent <unit4-agent@users.noreply.huggingface.co>
 Date: Sun, 20 Dec 2026 06:56:31 +0000
 Subject: [PATCH] Replace placeholder with small tool-using agent; add
@@ -9,7 +9,7 @@ Claude-Session: https://claude.ai/code/session_01VCTjcGPmuuPGbviZshW73J
 ---
  .gitignore                       |   3 +
  AGENT.md                         |  27 ++
- agent.py                         | 687 +++++++++++++++++++++++++++++++
+ agent.py                         | 729 ++++++++++++++++++++++++++++++
  app.py                           | 100 +++--
  dry_run.py                       |  81 ++++
  requirements.txt                 |   4 +-
@@ -17,8 +17,8 @@ Claude-Session: https://claude.ai/code/session_01VCTjcGPmuuPGbviZshW73J
  tests/fixtures/questions.json    |   6 +
  tests/fixtures/sales.csv         |   5 +
  tests/fixtures/warehouse_log.txt |   5 +
- tests/test_agent.py              | 686 ++++++++++++++++++++++++++++++
- 11 files changed, 1575 insertions(+), 29 deletions(-)
+ tests/test_agent.py              | 741 +++++++++++++++++++++++++++++++
+ 11 files changed, 1672 insertions(+), 29 deletions(-)
  create mode 100644 .gitignore
  create mode 100644 AGENT.md
  create mode 100644 agent.py
@@ -73,10 +73,10 @@ index 0000000..8cdbe41
 +retried up to 4 times with capped waits.
 diff --git a/agent.py b/agent.py
 new file mode 100644
-index 0000000..b44ac44
+index 0000000..b2ae267
 --- /dev/null
 +++ b/agent.py
-@@ -0,0 +1,687 @@
+@@ -0,0 +1,729 @@
 +"""A small tool-using agent for the Hugging Face Agents Course, Unit 4.
 +
 +One configurable chat model (any OpenAI-compatible /chat/completions endpoint),
@@ -536,25 +536,26 @@ index 0000000..b44ac44
 +        self.retry_base = 2.0  # seconds; doubles each retry, each wait capped at 30 s
 +        self.session = session or requests.Session()
 +
-+    def _post(self, messages: list[dict]) -> requests.Response:
++    def _post(self, messages: list[dict], max_tokens: int) -> requests.Response:
 +        try:
 +            return self.session.post(
 +                f"{self.base_url}/chat/completions",
 +                headers={"Authorization": f"Bearer {self.api_key}"},
 +                json={"model": self.model_id, "messages": messages,
-+                      "temperature": 0, "max_tokens": self.max_tokens},
++                      "temperature": 0, "max_tokens": max_tokens},
 +                timeout=(5, self.timeout))
 +        except requests.Timeout as exc:
 +            raise ModelTimeout(f"model request timed out after {self.timeout}s") from exc
 +        except requests.RequestException as exc:
 +            raise ModelError(f"model request failed: {exc}") from exc
 +
-+    def __call__(self, messages: list[dict]) -> str:
++    def _request(self, messages: list[dict], max_tokens: int) -> requests.Response:
++        """POST with retries; returns a 2xx response or raises ModelError."""
 +        # Free tiers rate-limit hard: retry 429/5xx a few times with a capped wait.
 +        timeouts = 0
 +        for attempt in range(self.max_retries + 1):
 +            try:
-+                resp = self._post(messages)
++                resp = self._post(messages, max_tokens)
 +            except ModelTimeout:
 +                timeouts += 1
 +                if timeouts > self.timeout_retries:
@@ -574,11 +575,48 @@ index 0000000..b44ac44
 +                             + resp.text[:200])
 +        if resp.status_code >= 400:
 +            raise ModelError(f"model endpoint error HTTP {resp.status_code}: {resp.text[:300]}")
-+        try:
-+            content = resp.json()["choices"][0]["message"]["content"] or ""
-+        except (ValueError, KeyError, IndexError, TypeError) as exc:
-+            raise ModelError("model endpoint returned an unexpected response") from exc
-+        return _THINK_RE.sub("", content).strip()
++        return resp
++
++    def __call__(self, messages: list[dict]) -> str:
++        """Return the model's reply text ("" only if it stays empty after retrying)."""
++        max_tokens, detail = self.max_tokens, ""
++        for _ in range(3):
++            resp = self._request(messages, max_tokens)
++            try:
++                data = resp.json()
++            except ValueError:
++                detail = f"response was not JSON: {resp.text[:200]!r}"
++                continue
++            choices = data.get("choices") if isinstance(data, dict) else None
++            choice = choices[0] if isinstance(choices, list) and choices else None
++            if not isinstance(choice, dict):
++                detail = f"response had no choices: {resp.text[:200]!r}"
++                continue
++            text = _THINK_RE.sub("", _message_text(choice.get("message"))).strip()
++            if text:
++                return text
++            finish = choice.get("finish_reason")
++            detail = f"empty reply (finish_reason={finish!r})"
++            if finish == "length" and max_tokens < 8192:
++                # Reasoning models can spend the whole budget thinking: allow more room.
++                max_tokens = min(max_tokens * 2, 8192)
++            elif finish not in (None, "stop", "length"):
++                break  # e.g. a safety block: asking again gives the same result
++        if detail.startswith("empty reply"):
++            return ""  # the agent loop asks the model again
++        raise ModelError(f"model endpoint returned an unexpected response: {detail}")
++
++
++def _message_text(message) -> str:
++    """Text of a chat message; content may be a string or a list of parts."""
++    if not isinstance(message, dict):
++        return ""
++    content = message.get("content")
++    if isinstance(content, str):
++        return content
++    if isinstance(content, list):
++        return "".join(part.get("text", "") for part in content if isinstance(part, dict))
++    return ""
 +
 +
 +# ---------------------------------------------------------------------------
@@ -714,6 +752,10 @@ index 0000000..b44ac44
 +            if time.monotonic() > deadline:
 +                break
 +            last_reply = self.model(messages)
++            if not last_reply:
++                messages.append({"role": "user", "content": "Your last reply was empty. "
++                                 "Reply with exactly one JSON object as instructed."})
++                continue
 +            action = parse_action(last_reply)
 +            messages.append({"role": "assistant", "content": last_reply})
 +            if action is None:
@@ -1051,10 +1093,10 @@ index 0000000..fcae962
 +- Restocked green umbrellas on shelf D1.
 diff --git a/tests/test_agent.py b/tests/test_agent.py
 new file mode 100644
-index 0000000..5b843e6
+index 0000000..726d466
 --- /dev/null
 +++ b/tests/test_agent.py
-@@ -0,0 +1,686 @@
+@@ -0,0 +1,741 @@
 +"""Tests for the Unit 4 agent. Run: python -m unittest -v
 +
 +All fixtures are original. The model is either a scripted fake or a local fake
@@ -1475,6 +1517,61 @@ index 0000000..5b843e6
 +                model([{"role": "user", "content": "hi"}])
 +            self.assertIn("rate limit or daily free quota", str(ctx.exception))
 +            self.assertEqual(len(srv.handler.requests_seen), model.max_retries + 1)
++
++    def _sequence_server(self, bodies):
++        """Local endpoint returning the given JSON bodies in order (HTTP 200)."""
++        bodies = iter(bodies)
++        seen = []
++
++        def respond(body_in):
++            seen.append(json.loads(body_in))
++            return json.dumps(next(bodies)).encode()
++
++        return LocalServer({"/v1/chat/completions": (200, "application/json", respond, 0)}), seen
++
++    def _model(self, srv):
++        return ChatModel(model_id="m", base_url=srv.url + "/v1", api_key="k",
++                         session=local_session())
++
++    def test_empty_reply_from_token_limit_retries_with_more_room(self):
++        server, seen = self._sequence_server([
++            {"choices": [{"message": {"role": "assistant"}, "finish_reason": "length"}]},
++            {"choices": [{"message": {"content": '{"final_answer": "7"}'}, "finish_reason": "stop"}]},
++        ])
++        with server as srv:
++            self.assertEqual(self._model(srv)([{"role": "user", "content": "q"}]), '{"final_answer": "7"}')
++        self.assertEqual([b["max_tokens"] for b in seen], [2048, 4096])
++
++    def test_content_as_list_of_parts(self):
++        server, _ = self._sequence_server([
++            {"choices": [{"message": {"content": [{"type": "text", "text": '{"final_'},
++                                                  {"type": "text", "text": 'answer": "x"}'}]}}]}])
++        with server as srv:
++            self.assertEqual(self._model(srv)([{"role": "user", "content": "q"}]), '{"final_answer": "x"}')
++
++    def test_no_choices_gives_a_diagnosable_error(self):
++        blocked = {"promptFeedback": {"blockReason": "OTHER"}}
++        server, seen = self._sequence_server([blocked, blocked, blocked])
++        with server as srv:
++            with self.assertRaises(ModelError) as ctx:
++                self._model(srv)([{"role": "user", "content": "q"}])
++        self.assertIn("no choices", str(ctx.exception))
++        self.assertIn("blockReason", str(ctx.exception))
++        self.assertEqual(len(seen), 3)
++
++    def test_safety_block_returns_empty_without_repeating(self):
++        server, seen = self._sequence_server([
++            {"choices": [{"message": {"content": None}, "finish_reason": "content_filter"}]}])
++        with server as srv:
++            self.assertEqual(self._model(srv)([{"role": "user", "content": "q"}]), "")
++        self.assertEqual(len(seen), 1)
++
++    def test_agent_survives_an_empty_reply(self):
++        model = ScriptedModel("", '{"final_answer": "ok"}')
++        self.assertEqual(Agent(model=model)("q"), "ok")
++        second_call = model.calls[1]
++        self.assertFalse(any(m["role"] == "assistant" and not m["content"] for m in second_call))
++        self.assertIn("last reply was empty", second_call[-1]["content"])
 +
 +    def test_auth_and_quota_errors(self):
 +        for status, phrase in ((401, "rejected the API key"), (402, "credits/quota")):

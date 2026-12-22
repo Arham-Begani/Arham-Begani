@@ -457,25 +457,26 @@ class ChatModel:
         self.retry_base = 2.0  # seconds; doubles each retry, each wait capped at 30 s
         self.session = session or requests.Session()
 
-    def _post(self, messages: list[dict]) -> requests.Response:
+    def _post(self, messages: list[dict], max_tokens: int) -> requests.Response:
         try:
             return self.session.post(
                 f"{self.base_url}/chat/completions",
                 headers={"Authorization": f"Bearer {self.api_key}"},
                 json={"model": self.model_id, "messages": messages,
-                      "temperature": 0, "max_tokens": self.max_tokens},
+                      "temperature": 0, "max_tokens": max_tokens},
                 timeout=(5, self.timeout))
         except requests.Timeout as exc:
             raise ModelTimeout(f"model request timed out after {self.timeout}s") from exc
         except requests.RequestException as exc:
             raise ModelError(f"model request failed: {exc}") from exc
 
-    def __call__(self, messages: list[dict]) -> str:
+    def _request(self, messages: list[dict], max_tokens: int) -> requests.Response:
+        """POST with retries; returns a 2xx response or raises ModelError."""
         # Free tiers rate-limit hard: retry 429/5xx a few times with a capped wait.
         timeouts = 0
         for attempt in range(self.max_retries + 1):
             try:
-                resp = self._post(messages)
+                resp = self._post(messages, max_tokens)
             except ModelTimeout:
                 timeouts += 1
                 if timeouts > self.timeout_retries:
@@ -495,11 +496,48 @@ class ChatModel:
                              + resp.text[:200])
         if resp.status_code >= 400:
             raise ModelError(f"model endpoint error HTTP {resp.status_code}: {resp.text[:300]}")
-        try:
-            content = resp.json()["choices"][0]["message"]["content"] or ""
-        except (ValueError, KeyError, IndexError, TypeError) as exc:
-            raise ModelError("model endpoint returned an unexpected response") from exc
-        return _THINK_RE.sub("", content).strip()
+        return resp
+
+    def __call__(self, messages: list[dict]) -> str:
+        """Return the model's reply text ("" only if it stays empty after retrying)."""
+        max_tokens, detail = self.max_tokens, ""
+        for _ in range(3):
+            resp = self._request(messages, max_tokens)
+            try:
+                data = resp.json()
+            except ValueError:
+                detail = f"response was not JSON: {resp.text[:200]!r}"
+                continue
+            choices = data.get("choices") if isinstance(data, dict) else None
+            choice = choices[0] if isinstance(choices, list) and choices else None
+            if not isinstance(choice, dict):
+                detail = f"response had no choices: {resp.text[:200]!r}"
+                continue
+            text = _THINK_RE.sub("", _message_text(choice.get("message"))).strip()
+            if text:
+                return text
+            finish = choice.get("finish_reason")
+            detail = f"empty reply (finish_reason={finish!r})"
+            if finish == "length" and max_tokens < 8192:
+                # Reasoning models can spend the whole budget thinking: allow more room.
+                max_tokens = min(max_tokens * 2, 8192)
+            elif finish not in (None, "stop", "length"):
+                break  # e.g. a safety block: asking again gives the same result
+        if detail.startswith("empty reply"):
+            return ""  # the agent loop asks the model again
+        raise ModelError(f"model endpoint returned an unexpected response: {detail}")
+
+
+def _message_text(message) -> str:
+    """Text of a chat message; content may be a string or a list of parts."""
+    if not isinstance(message, dict):
+        return ""
+    content = message.get("content")
+    if isinstance(content, str):
+        return content
+    if isinstance(content, list):
+        return "".join(part.get("text", "") for part in content if isinstance(part, dict))
+    return ""
 
 
 # ---------------------------------------------------------------------------
@@ -635,6 +673,10 @@ class Agent:
             if time.monotonic() > deadline:
                 break
             last_reply = self.model(messages)
+            if not last_reply:
+                messages.append({"role": "user", "content": "Your last reply was empty. "
+                                 "Reply with exactly one JSON object as instructed."})
+                continue
             action = parse_action(last_reply)
             messages.append({"role": "assistant", "content": last_reply})
             if action is None:
