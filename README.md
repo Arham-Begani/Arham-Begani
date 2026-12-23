@@ -10,8 +10,8 @@
 </div>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=8a9fcbe7">
-  <img alt="3687 contributions in the last year" src="out/hero-light.svg?v=b66641fc">
+  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=9a229480">
+  <img alt="3688 contributions in the last year" src="out/hero-light.svg?v=2e358c1e">
 </picture>
 
 <p align="center"><a href="https://forze.in">forze.in</a> &nbsp;·&nbsp; <a href="https://linkedin.com/in/arhambegani">linkedin</a></p>
@@ -102,7 +102,6 @@ Historical landings, manually verified against upstream commits. These receipts 
 | [iggy](https://github.com/apache/iggy) | [feat(node): expose client lifecycle events through on and once · #4552](https://github.com/apache/iggy/pull/4552) | Open |
 | [petl](https://github.com/petl-developers/petl) | [Reject out-of-range negative field indexes in search and searchcomplement · #936](https://github.com/petl-developers/petl/pull/936) | Open |
 | [bokeh](https://github.com/bokeh/bokeh) | [Fix ContourColorBar orientation changes after rendering · #15987](https://github.com/bokeh/bokeh/pull/15987) | Open |
-| [biome](https://github.com/biomejs/biome) | [fix(lint/useMathMinMax): treat Math.min/max calls as repeatable and flatten nested fixes · #13793](https://github.com/biomejs/biome/pull/13793) | Open |
 | [tiptap](https://github.com/ueberdosis/tiptap) | [fix(extension-bubble-menu): hide menu when focus leaves menu element · #9064](https://github.com/ueberdosis/tiptap/pull/9064) | Open |
 | [orm](https://github.com/prisma/orm) | [fix(postgis): encode empty geometries as EMPTY in EWKT · #31505](https://github.com/prisma/orm/pull/31505) | Open |
 | [std](https://github.com/denoland/std) | [fix(json): split top-level numbers on JSON whitespace · #7402](https://github.com/denoland/std/pull/7402) | Open |
@@ -128,10 +127,11 @@ Historical landings, manually verified against upstream commits. These receipts 
 | [vite](https://github.com/vitejs/vite) | [fix(optimizer): preserve explicit asset queries in dependencies (fix #20285) · #23962](https://github.com/vitejs/vite/pull/23962) | Open |
 
 <details>
-<summary>Closed without merging · 14</summary>
+<summary>Closed without merging · 15</summary>
 
 | Project | Contribution | Status |
 | --- | --- | --- |
+| [biome](https://github.com/biomejs/biome) | [fix(lint/useMathMinMax): treat Math.min/max calls as repeatable and flatten nested fixes · #13793](https://github.com/biomejs/biome/pull/13793) | Closed without merge |
 | [vite](https://github.com/vitejs/vite) | [fix(resolve): prefer tsconfig paths over package.json imports when resolve.tsconfigPaths is enabled · #24507](https://github.com/vitejs/vite/pull/24507) | Closed without merge |
 | [vite](https://github.com/vitejs/vite) | [fix(ssr): throw parse error on undeclared local exports · #24508](https://github.com/vitejs/vite/pull/24508) | Closed without merge |
 | [pandas](https://github.com/pandas-dev/pandas) | [BUG: support percent-style float formats for nullable floats in to\_st… · #72205](https://github.com/pandas-dev/pandas/pull/72205) | Closed without merge |
@@ -157,13 +157,13 @@ Historical landings, manually verified against upstream commits. These receipts 
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/stats-dark.svg?v=e8cc662e">
-  <img alt="language and repository stats" src="out/stats-light.svg?v=2da604d0">
+  <source media="(prefers-color-scheme: dark)" srcset="out/stats-dark.svg?v=2d855e38">
+  <img alt="language and repository stats" src="out/stats-light.svg?v=a0bc7199">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/heatmap-dark.svg?v=83767bd2">
-  <img alt="176 active days in the last year" src="out/heatmap-light.svg?v=6421719c">
+  <source media="(prefers-color-scheme: dark)" srcset="out/heatmap-dark.svg?v=97b340bf">
+  <img alt="177 active days in the last year" src="out/heatmap-light.svg?v=67443237">
 </picture>
 
 <picture>
