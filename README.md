@@ -10,8 +10,8 @@
 </div>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=9a229480">
-  <img alt="3688 contributions in the last year" src="out/hero-light.svg?v=2e358c1e">
+  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=0ee4c47a">
+  <img alt="3685 contributions in the last year" src="out/hero-light.svg?v=1edfcbca">
 </picture>
 
 <p align="center"><a href="https://forze.in">forze.in</a> &nbsp;·&nbsp; <a href="https://linkedin.com/in/arhambegani">linkedin</a></p>
@@ -97,9 +97,10 @@ Historical landings, manually verified against upstream commits. These receipts 
 
 | Project | Contribution | Status |
 | --- | --- | --- |
+| [iggy](https://github.com/apache/iggy) | [feat(node): expose client lifecycle events through on and once · #4552](https://github.com/apache/iggy/pull/4552) | Open |
+| [petl](https://github.com/petl-developers/petl) | [Check installed wheel and sdist versions in packaging CI · #931](https://github.com/petl-developers/petl/pull/931) | Open |
 | [pygments](https://github.com/pygments/pygments) | [Go: recognize hexadecimal floating-point and imaginary literals · #3586](https://github.com/pygments/pygments/pull/3586) | Open |
 | [pygments](https://github.com/pygments/pygments) | [Recognize regular expression literals in the Vala lexer · #3497](https://github.com/pygments/pygments/pull/3497) | Open |
-| [iggy](https://github.com/apache/iggy) | [feat(node): expose client lifecycle events through on and once · #4552](https://github.com/apache/iggy/pull/4552) | Open |
 | [petl](https://github.com/petl-developers/petl) | [Reject out-of-range negative field indexes in search and searchcomplement · #936](https://github.com/petl-developers/petl/pull/936) | Open |
 | [bokeh](https://github.com/bokeh/bokeh) | [Fix ContourColorBar orientation changes after rendering · #15987](https://github.com/bokeh/bokeh/pull/15987) | Open |
 | [tiptap](https://github.com/ueberdosis/tiptap) | [fix(extension-bubble-menu): hide menu when focus leaves menu element · #9064](https://github.com/ueberdosis/tiptap/pull/9064) | Open |
@@ -113,7 +114,6 @@ Historical landings, manually verified against upstream commits. These receipts 
 | [deno](https://github.com/denoland/deno) | [fix(ext/http): honor Connection: close in HTTP/1 responses · #37067](https://github.com/denoland/deno/pull/37067) | Open |
 | [pytest-timeout](https://github.com/pytest-dev/pytest-timeout) | [Reject non-finite test and session timeouts · #236](https://github.com/pytest-dev/pytest-timeout/pull/236) | Open |
 | [pytest-timeout](https://github.com/pytest-dev/pytest-timeout) | [Show the configured session timeout in the pytest header · #235](https://github.com/pytest-dev/pytest-timeout/pull/235) | Open |
-| [petl](https://github.com/petl-developers/petl) | [Check installed wheel and sdist versions in packaging CI · #931](https://github.com/petl-developers/petl/pull/931) | Open |
 | [github-mcp-server](https://github.com/github/github-mcp-server) | [feat: Support choosing the merge commit author email · #3852](https://github.com/github/github-mcp-server/pull/3852) | Open |
 | [excalidraw](https://github.com/excalidraw/excalidraw) | [fix(app): show recovery instructions when the editor cannot load · #12668](https://github.com/excalidraw/excalidraw/pull/12668) | Open |
 | [recharts](https://github.com/recharts/recharts) | [fix(Text): measure text in px when fontSize is a unitless number · #8470](https://github.com/recharts/recharts/pull/8470) | Open |
@@ -157,13 +157,13 @@ Historical landings, manually verified against upstream commits. These receipts 
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/stats-dark.svg?v=2d855e38">
-  <img alt="language and repository stats" src="out/stats-light.svg?v=a0bc7199">
+  <source media="(prefers-color-scheme: dark)" srcset="out/stats-dark.svg?v=df8e6edb">
+  <img alt="language and repository stats" src="out/stats-light.svg?v=89090595">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/heatmap-dark.svg?v=97b340bf">
-  <img alt="177 active days in the last year" src="out/heatmap-light.svg?v=67443237">
+  <source media="(prefers-color-scheme: dark)" srcset="out/heatmap-dark.svg?v=39671eba">
+  <img alt="176 active days in the last year" src="out/heatmap-light.svg?v=d005e266">
 </picture>
 
 <picture>
