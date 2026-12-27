@@ -10,8 +10,8 @@
 </div>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=bdf8e6e0">
-  <img alt="3644 contributions in the last year" src="out/hero-light.svg?v=e62cc7e9">
+  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=88ec023e">
+  <img alt="3645 contributions in the last year" src="out/hero-light.svg?v=d24e3828">
 </picture>
 
 <p align="center"><a href="https://forze.in">forze.in</a> &nbsp;·&nbsp; <a href="https://linkedin.com/in/arhambegani">linkedin</a></p>
@@ -100,8 +100,8 @@ Historical landings, manually verified against upstream commits. These receipts 
 
 | Project | Contribution | Status |
 | --- | --- | --- |
-| [bokeh](https://github.com/bokeh/bokeh) | [Fix ContourColorBar orientation changes after rendering · #15987](https://github.com/bokeh/bokeh/pull/15987) | Open |
 | [iggy](https://github.com/apache/iggy) | [feat(node): expose client lifecycle events through on and once · #4552](https://github.com/apache/iggy/pull/4552) | Open |
+| [bokeh](https://github.com/bokeh/bokeh) | [Fix ContourColorBar orientation changes after rendering · #15987](https://github.com/bokeh/bokeh/pull/15987) | Open |
 | [agent-control-standard](https://github.com/GenAI-Security-Project/agent-control-standard) | [refimpl: add first-stage Rust AGT Guardian · #187](https://github.com/GenAI-Security-Project/agent-control-standard/pull/187) | Open |
 | [petl](https://github.com/petl-developers/petl) | [Check installed wheel and sdist versions in packaging CI · #931](https://github.com/petl-developers/petl/pull/931) | Open |
 | [airflow](https://github.com/apache/airflow) | [Fix SageMakerEndpointOperator ignoring max\_ingestion\_time · #79791](https://github.com/apache/airflow/pull/79791) | Open |
@@ -159,8 +159,8 @@ Historical landings, manually verified against upstream commits. These receipts 
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/stats-dark.svg?v=18775b18">
-  <img alt="language and repository stats" src="out/stats-light.svg?v=875df741">
+  <source media="(prefers-color-scheme: dark)" srcset="out/stats-dark.svg?v=8ab827a4">
+  <img alt="language and repository stats" src="out/stats-light.svg?v=a794eff7">
 </picture>
 
 <picture>
