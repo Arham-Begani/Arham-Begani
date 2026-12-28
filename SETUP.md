@@ -14,7 +14,7 @@ when someone else's free tier runs out.
 `yourname/yourname`. That's the magic name that makes a README show on your
 profile. Drop these files in it.
 
-**2. Add your photo.** Replace `assets/me.jpg`. A head-and-shoulders shot with a
+**2. Add your photo.** Set `sync_github_avatar = true` in `profile.toml` to use the latest public GitHub profile picture automatically on each live refresh. Keep `assets/me.jpg` as the offline demo and initial fallback. Set the option to `false` to use only the local photo. A head-and-shoulders shot with a
 plain, contrasty background works best — the ramp has about twenty tones to play
 with, so busy backgrounds turn to mush. Square-ish crops sit best on the page.
 

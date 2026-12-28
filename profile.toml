@@ -3,7 +3,8 @@
 [profile]
 username = "Arham-Begani"
 name = ""                       # blank = pull the display name from the API
-photo  = "assets/me.jpg"
+photo  = "assets/me.jpg"           # local demo / first-build fallback
+sync_github_avatar = true           # use the latest public GitHub avatar in live builds
 
 # Portrait. These are tuned for your avatar -- see SETUP.md before changing them.
 portrait_cols     = 140         # grid width; more columns = finer grain

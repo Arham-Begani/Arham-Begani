@@ -8,6 +8,9 @@ from __future__ import annotations
 
 import argparse
 import sys
+import urllib.request
+from io import BytesIO
+from urllib.parse import urlparse
 from pathlib import Path
 
 from build import github, graphics, portrait, readme
@@ -45,6 +48,26 @@ def write(name: str, content: str, ver: dict[str, str], changed: list[str]) -> N
     changed.append(path.name)
 
 
+def sample_avatar(url: str, cfg):
+    """Fetch only the public GitHub avatar; never forward the API token."""
+    parsed = urlparse(url)
+    if parsed.scheme != "https" or parsed.hostname != "avatars.githubusercontent.com":
+        raise ValueError("unexpected GitHub avatar URL")
+    request = urllib.request.Request(
+        url, headers={"User-Agent": "profile-readme-builder", "Cache-Control": "no-cache"}
+    )
+    with urllib.request.urlopen(request, timeout=20) as response:
+        final = urlparse(response.geturl())
+        if final.scheme != "https" or final.hostname != "avatars.githubusercontent.com":
+            raise ValueError("unexpected avatar redirect")
+        data = response.read(5_000_001)
+    if not data or len(data) > 5_000_000:
+        raise ValueError("empty or oversized GitHub avatar")
+    return portrait.sample(BytesIO(data), cfg.portrait_cols,
+                           gamma=cfg.portrait_gamma, vignette=cfg.portrait_vignette,
+                           local=cfg.portrait_local)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--demo", action="store_true", help="build with sample data")
@@ -62,13 +85,23 @@ def main() -> int:
     ver: dict[str, str] = {}
     changed: list[str] = []
 
-    if cfg.photo_path.exists():
-        lum = portrait.sample(cfg.photo_path, cfg.portrait_cols,
-                              gamma=cfg.portrait_gamma, vignette=cfg.portrait_vignette,
-                              local=cfg.portrait_local)
-    else:
-        print(f"! no photo at {cfg.photo_path} -- skipping the portrait", file=sys.stderr)
-        lum = None
+    lum = None
+    if cfg.sync_github_avatar and not args.demo:
+        try:
+            lum = sample_avatar(s.avatar_url, cfg)
+        except (OSError, ValueError) as error:
+            print(f"! GitHub avatar could not be loaded ({error}); keeping the last portrait",
+                  file=sys.stderr)
+    # Demo builds stay fully offline. On a transient live fetch error, keep
+    # the last generated image instead of reverting to the older local photo.
+    existing = all((OUT / f"portrait-{theme.name}.svg").exists() for theme in THEMES)
+    if lum is None and (args.demo or not cfg.sync_github_avatar or not existing):
+        if cfg.photo_path.exists():
+            lum = portrait.sample(cfg.photo_path, cfg.portrait_cols,
+                                  gamma=cfg.portrait_gamma, vignette=cfg.portrait_vignette,
+                                  local=cfg.portrait_local)
+        else:
+            print(f"! no photo at {cfg.photo_path} -- skipping the portrait", file=sys.stderr)
 
     for theme in THEMES:
         t = theme.name
@@ -80,6 +113,8 @@ def main() -> int:
                                   duration=cfg.portrait_duration,
                                   alt=cfg.name or cfg.username),
                   ver, changed)
+        elif (path := OUT / f"portrait-{t}.svg").exists():
+            ver[f"portrait-{t}"] = digest(path.read_text(**TEXT))
         write(f"hero-{t}", graphics.hero(s, theme), ver, changed)
         write(f"stats-{t}", graphics.stats_panel(s, theme), ver, changed)
         write(f"heatmap-{t}", graphics.heatmap(s, theme), ver, changed)

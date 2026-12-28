@@ -21,6 +21,7 @@ QUERY = """
 query($login:String!, $from:DateTime!, $to:DateTime!) {
   user(login:$login) {
     name
+    avatarUrl(size:512)
     followers { totalCount }
     pullRequests(first:100, orderBy:{field:UPDATED_AT, direction:DESC}) {
       nodes {
@@ -104,6 +105,7 @@ class Stats:
     bytes_by_lang: dict[str, int] = field(default_factory=dict)
     repos_by_lang: dict[str, int] = field(default_factory=dict)
     pull_requests: list[PullRequest] = field(default_factory=list)
+    avatar_url: str = ""
 
     # -- derived ----------------------------------------------------------
     @property
@@ -212,6 +214,7 @@ def fetch(login: str, *, token: str | None = None, exclude: list[str] | None = N
     s = Stats(
         login=login,
         name=u.get("name") or login,
+        avatar_url=u.get("avatarUrl") or "",
         days=days,
         total=cal["totalContributions"],
         commits=cc["totalCommitContributions"],

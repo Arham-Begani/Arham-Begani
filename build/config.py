@@ -27,6 +27,7 @@ class Config:
     username: str
     name: str = ""
     photo: str = "assets/me.jpg"
+    sync_github_avatar: bool = False
     about: list[str] = field(default_factory=list)
     stack: list[str] = field(default_factory=list)
     links: list[Link] = field(default_factory=list)
@@ -60,6 +61,7 @@ def load(path: Path | None = None) -> Config:
         username=p["username"],
         name=p.get("name", ""),
         photo=p.get("photo", "assets/me.jpg"),
+        sync_github_avatar=bool(p.get("sync_github_avatar", False)),
         about=[s.strip() for s in p.get("about", [])],
         stack=p.get("stack", []),
         portrait_cols=int(p.get("portrait_cols", 108)),
