@@ -10,8 +10,8 @@
 </div>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=c558feb4">
-  <img alt="3651 contributions in the last year" src="out/hero-light.svg?v=fc6705c7">
+  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=e440605a">
+  <img alt="3661 contributions in the last year" src="out/hero-light.svg?v=314dba96">
 </picture>
 
 <p align="center"><a href="https://forze.in">forze.in</a> &nbsp;·&nbsp; <a href="https://linkedin.com/in/arhambegani">linkedin</a></p>
@@ -102,6 +102,12 @@ Historical landings, manually verified against upstream commits. These receipts 
 
 | Project | Contribution | Status |
 | --- | --- | --- |
+| [dify](https://github.com/langgenius/dify) | [test(api): construct PluginToolProviderController via \_\_init\_\_ · #49762](https://github.com/langgenius/dify/pull/49762) | Open |
+| [dify](https://github.com/langgenius/dify) | [test(api): construct LogstoreAPIWorkflowRunRepository via \_\_init\_\_ · #49752](https://github.com/langgenius/dify/pull/49752) | Open |
+| [dify](https://github.com/langgenius/dify) | [test(api): construct ClickZettaVolumeStorage via \_\_init\_\_ · #49754](https://github.com/langgenius/dify/pull/49754) | Open |
+| [recharts](https://github.com/recharts/recharts) | [refactor(types): remove assertion and non-null assertion from trace-b… · #8880](https://github.com/recharts/recharts/pull/8880) | Open |
+| [recharts](https://github.com/recharts/recharts) | [refactor(types): replace token assertions with type guards in jsDocMa… · #8881](https://github.com/recharts/recharts/pull/8881) | Open |
+| [recharts](https://github.com/recharts/recharts) | [Open via the Open PR: refactor(types) useGraphicalItemIdentity.ts (recharts) card · #8879](https://github.com/recharts/recharts/pull/8879) | Open |
 | [bokeh](https://github.com/bokeh/bokeh) | [Fix ContourColorBar orientation changes after rendering · #15987](https://github.com/bokeh/bokeh/pull/15987) | Open |
 | [agent-control-standard](https://github.com/GenAI-Security-Project/agent-control-standard) | [refimpl: add first-stage Rust AGT Guardian · #187](https://github.com/GenAI-Security-Project/agent-control-standard/pull/187) | Open |
 | [petl](https://github.com/petl-developers/petl) | [Check installed wheel and sdist versions in packaging CI · #931](https://github.com/petl-developers/petl/pull/931) | Open |
@@ -160,8 +166,8 @@ Historical landings, manually verified against upstream commits. These receipts 
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/stats-dark.svg?v=155cd549">
-  <img alt="language and repository stats" src="out/stats-light.svg?v=0166ca36">
+  <source media="(prefers-color-scheme: dark)" srcset="out/stats-dark.svg?v=5fc30b2a">
+  <img alt="language and repository stats" src="out/stats-light.svg?v=30ddd30d">
 </picture>
 
 <picture>
