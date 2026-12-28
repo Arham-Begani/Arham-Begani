@@ -3,15 +3,15 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/portrait-dark.svg?v=c5c6fc1b">
-  <img alt="Arham Begani" src="out/portrait-light.svg?v=317b67c3" width="460">
+  <source media="(prefers-color-scheme: dark)" srcset="out/portrait-dark.svg?v=38a8d51e">
+  <img alt="Arham Begani" src="out/portrait-light.svg?v=eeeb9365" width="460">
 </picture>
 
 </div>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=88ec023e">
-  <img alt="3645 contributions in the last year" src="out/hero-light.svg?v=d24e3828">
+  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=c558feb4">
+  <img alt="3651 contributions in the last year" src="out/hero-light.svg?v=fc6705c7">
 </picture>
 
 <p align="center"><a href="https://forze.in">forze.in</a> &nbsp;·&nbsp; <a href="https://linkedin.com/in/arhambegani">linkedin</a></p>
@@ -55,10 +55,12 @@ The editor side of Forze.
 
 Contributions to public projects outside my own account, refreshed daily from GitHub.
 
-**Merged upstream PRs · 28**
+**Merged upstream PRs · 30**
 
 | Project | Contribution | Status |
 | --- | --- | --- |
+| [bokeh](https://github.com/bokeh/bokeh) | [Skip hover repaints for hidden glyph renderers(bokeh#14678) · #16120](https://github.com/bokeh/bokeh/pull/16120) | Merged · 2026-12-27 |
+| [iggy](https://github.com/apache/iggy) | [feat(node): expose client lifecycle events through on and once · #4552](https://github.com/apache/iggy/pull/4552) | Merged · 2026-12-27 |
 | [pygments](https://github.com/pygments/pygments) | [Recognize regular expression literals in the Vala lexer · #3497](https://github.com/pygments/pygments/pull/3497) | Merged · 2026-12-26 |
 | [petl](https://github.com/petl-developers/petl) | [Reject out-of-range negative field indexes in search and searchcomplement · #936](https://github.com/petl-developers/petl/pull/936) | Merged · 2026-12-26 |
 | [pygments](https://github.com/pygments/pygments) | [Go: recognize hexadecimal floating-point and imaginary literals · #3586](https://github.com/pygments/pygments/pull/3586) | Merged · 2026-12-25 |
@@ -100,7 +102,6 @@ Historical landings, manually verified against upstream commits. These receipts 
 
 | Project | Contribution | Status |
 | --- | --- | --- |
-| [iggy](https://github.com/apache/iggy) | [feat(node): expose client lifecycle events through on and once · #4552](https://github.com/apache/iggy/pull/4552) | Open |
 | [bokeh](https://github.com/bokeh/bokeh) | [Fix ContourColorBar orientation changes after rendering · #15987](https://github.com/bokeh/bokeh/pull/15987) | Open |
 | [agent-control-standard](https://github.com/GenAI-Security-Project/agent-control-standard) | [refimpl: add first-stage Rust AGT Guardian · #187](https://github.com/GenAI-Security-Project/agent-control-standard/pull/187) | Open |
 | [petl](https://github.com/petl-developers/petl) | [Check installed wheel and sdist versions in packaging CI · #931](https://github.com/petl-developers/petl/pull/931) | Open |
@@ -159,13 +160,13 @@ Historical landings, manually verified against upstream commits. These receipts 
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/stats-dark.svg?v=8ab827a4">
-  <img alt="language and repository stats" src="out/stats-light.svg?v=a794eff7">
+  <source media="(prefers-color-scheme: dark)" srcset="out/stats-dark.svg?v=155cd549">
+  <img alt="language and repository stats" src="out/stats-light.svg?v=0166ca36">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/heatmap-dark.svg?v=dd6da4e1">
-  <img alt="177 active days in the last year" src="out/heatmap-light.svg?v=edc3c85c">
+  <source media="(prefers-color-scheme: dark)" srcset="out/heatmap-dark.svg?v=12d691bd">
+  <img alt="177 active days in the last year" src="out/heatmap-light.svg?v=71652d7e">
 </picture>
 
 <picture>
