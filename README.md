@@ -10,8 +10,8 @@
 </div>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=b2cd7a16">
-  <img alt="3667 contributions in the last year" src="out/hero-light.svg?v=24179eae">
+  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=56982f35">
+  <img alt="3668 contributions in the last year" src="out/hero-light.svg?v=a52b93ab">
 </picture>
 
 <p align="center"><a href="https://forze.in">forze.in</a> &nbsp;·&nbsp; <a href="https://linkedin.com/in/arhambegani">linkedin</a></p>
@@ -55,10 +55,11 @@ The editor side of Forze.
 
 Contributions to public projects outside my own account, refreshed daily from GitHub.
 
-**Merged upstream PRs · 32**
+**Merged upstream PRs · 33**
 
 | Project | Contribution | Status |
 | --- | --- | --- |
+| [bokeh](https://github.com/bokeh/bokeh) | [Fix ContourColorBar orientation changes after rendering · #15987](https://github.com/bokeh/bokeh/pull/15987) | Merged · 2026-12-29 |
 | [recharts](https://github.com/recharts/recharts) | [refactor(types): remove assertion and non-null assertion from trace-b… · #8880](https://github.com/recharts/recharts/pull/8880) | Merged · 2026-12-28 |
 | [recharts](https://github.com/recharts/recharts) | [refactor(types): replace token assertions with type guards in jsDocMa… · #8881](https://github.com/recharts/recharts/pull/8881) | Merged · 2026-12-28 |
 | [bokeh](https://github.com/bokeh/bokeh) | [Skip hover repaints for hidden glyph renderers(bokeh#14678) · #16120](https://github.com/bokeh/bokeh/pull/16120) | Merged · 2026-12-27 |
@@ -104,15 +105,14 @@ Historical landings, manually verified against upstream commits. These receipts 
 
 | Project | Contribution | Status |
 | --- | --- | --- |
+| [iggy](https://github.com/apache/iggy) | [fix(node): reject truncated user header keys and values · #5591](https://github.com/apache/iggy/pull/5591) | Open |
 | [bokeh](https://github.com/bokeh/bokeh) | [Test ColorBar and image updates when swapping color mappers · #16130](https://github.com/bokeh/bokeh/pull/16130) | Open |
 | [bokeh](https://github.com/bokeh/bokeh) | [Fix HTMLLabel clipping and offset with level=&quot;overlay&quot; · #16129](https://github.com/bokeh/bokeh/pull/16129) | Open |
 | [argo-cd](https://github.com/argoproj/argo-cd) | [chore(ui): migrate application-sets-list from DataLoader to useViewPr… · #32030](https://github.com/argoproj/argo-cd/pull/32030) | Open |
-| [iggy](https://github.com/apache/iggy) | [fix(node): reject truncated user header keys and values · #5591](https://github.com/apache/iggy/pull/5591) | Open |
 | [dify](https://github.com/langgenius/dify) | [test(api): construct PluginToolProviderController via \_\_init\_\_ · #49762](https://github.com/langgenius/dify/pull/49762) | Open |
 | [dify](https://github.com/langgenius/dify) | [test(api): construct LogstoreAPIWorkflowRunRepository via \_\_init\_\_ · #49752](https://github.com/langgenius/dify/pull/49752) | Open |
 | [dify](https://github.com/langgenius/dify) | [test(api): construct ClickZettaVolumeStorage via \_\_init\_\_ · #49754](https://github.com/langgenius/dify/pull/49754) | Open |
 | [recharts](https://github.com/recharts/recharts) | [Open via the Open PR: refactor(types) useGraphicalItemIdentity.ts (recharts) card · #8879](https://github.com/recharts/recharts/pull/8879) | Open |
-| [bokeh](https://github.com/bokeh/bokeh) | [Fix ContourColorBar orientation changes after rendering · #15987](https://github.com/bokeh/bokeh/pull/15987) | Open |
 | [agent-control-standard](https://github.com/GenAI-Security-Project/agent-control-standard) | [refimpl: add first-stage Rust AGT Guardian · #187](https://github.com/GenAI-Security-Project/agent-control-standard/pull/187) | Open |
 | [petl](https://github.com/petl-developers/petl) | [Check installed wheel and sdist versions in packaging CI · #931](https://github.com/petl-developers/petl/pull/931) | Open |
 | [airflow](https://github.com/apache/airflow) | [Fix SageMakerEndpointOperator ignoring max\_ingestion\_time · #79791](https://github.com/apache/airflow/pull/79791) | Open |
