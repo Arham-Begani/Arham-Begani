@@ -10,8 +10,8 @@
 </div>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=e440605a">
-  <img alt="3661 contributions in the last year" src="out/hero-light.svg?v=314dba96">
+  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=b2cd7a16">
+  <img alt="3667 contributions in the last year" src="out/hero-light.svg?v=24179eae">
 </picture>
 
 <p align="center"><a href="https://forze.in">forze.in</a> &nbsp;·&nbsp; <a href="https://linkedin.com/in/arhambegani">linkedin</a></p>
@@ -55,10 +55,12 @@ The editor side of Forze.
 
 Contributions to public projects outside my own account, refreshed daily from GitHub.
 
-**Merged upstream PRs · 30**
+**Merged upstream PRs · 32**
 
 | Project | Contribution | Status |
 | --- | --- | --- |
+| [recharts](https://github.com/recharts/recharts) | [refactor(types): remove assertion and non-null assertion from trace-b… · #8880](https://github.com/recharts/recharts/pull/8880) | Merged · 2026-12-28 |
+| [recharts](https://github.com/recharts/recharts) | [refactor(types): replace token assertions with type guards in jsDocMa… · #8881](https://github.com/recharts/recharts/pull/8881) | Merged · 2026-12-28 |
 | [bokeh](https://github.com/bokeh/bokeh) | [Skip hover repaints for hidden glyph renderers(bokeh#14678) · #16120](https://github.com/bokeh/bokeh/pull/16120) | Merged · 2026-12-27 |
 | [iggy](https://github.com/apache/iggy) | [feat(node): expose client lifecycle events through on and once · #4552](https://github.com/apache/iggy/pull/4552) | Merged · 2026-12-27 |
 | [pygments](https://github.com/pygments/pygments) | [Recognize regular expression literals in the Vala lexer · #3497](https://github.com/pygments/pygments/pull/3497) | Merged · 2026-12-26 |
@@ -102,11 +104,13 @@ Historical landings, manually verified against upstream commits. These receipts 
 
 | Project | Contribution | Status |
 | --- | --- | --- |
+| [bokeh](https://github.com/bokeh/bokeh) | [Test ColorBar and image updates when swapping color mappers · #16130](https://github.com/bokeh/bokeh/pull/16130) | Open |
+| [bokeh](https://github.com/bokeh/bokeh) | [Fix HTMLLabel clipping and offset with level=&quot;overlay&quot; · #16129](https://github.com/bokeh/bokeh/pull/16129) | Open |
+| [argo-cd](https://github.com/argoproj/argo-cd) | [chore(ui): migrate application-sets-list from DataLoader to useViewPr… · #32030](https://github.com/argoproj/argo-cd/pull/32030) | Open |
+| [iggy](https://github.com/apache/iggy) | [fix(node): reject truncated user header keys and values · #5591](https://github.com/apache/iggy/pull/5591) | Open |
 | [dify](https://github.com/langgenius/dify) | [test(api): construct PluginToolProviderController via \_\_init\_\_ · #49762](https://github.com/langgenius/dify/pull/49762) | Open |
 | [dify](https://github.com/langgenius/dify) | [test(api): construct LogstoreAPIWorkflowRunRepository via \_\_init\_\_ · #49752](https://github.com/langgenius/dify/pull/49752) | Open |
 | [dify](https://github.com/langgenius/dify) | [test(api): construct ClickZettaVolumeStorage via \_\_init\_\_ · #49754](https://github.com/langgenius/dify/pull/49754) | Open |
-| [recharts](https://github.com/recharts/recharts) | [refactor(types): remove assertion and non-null assertion from trace-b… · #8880](https://github.com/recharts/recharts/pull/8880) | Open |
-| [recharts](https://github.com/recharts/recharts) | [refactor(types): replace token assertions with type guards in jsDocMa… · #8881](https://github.com/recharts/recharts/pull/8881) | Open |
 | [recharts](https://github.com/recharts/recharts) | [Open via the Open PR: refactor(types) useGraphicalItemIdentity.ts (recharts) card · #8879](https://github.com/recharts/recharts/pull/8879) | Open |
 | [bokeh](https://github.com/bokeh/bokeh) | [Fix ContourColorBar orientation changes after rendering · #15987](https://github.com/bokeh/bokeh/pull/15987) | Open |
 | [agent-control-standard](https://github.com/GenAI-Security-Project/agent-control-standard) | [refimpl: add first-stage Rust AGT Guardian · #187](https://github.com/GenAI-Security-Project/agent-control-standard/pull/187) | Open |
@@ -166,13 +170,13 @@ Historical landings, manually verified against upstream commits. These receipts 
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/stats-dark.svg?v=5fc30b2a">
-  <img alt="language and repository stats" src="out/stats-light.svg?v=30ddd30d">
+  <source media="(prefers-color-scheme: dark)" srcset="out/stats-dark.svg?v=9d72b8b8">
+  <img alt="language and repository stats" src="out/stats-light.svg?v=a19f4d46">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/heatmap-dark.svg?v=12d691bd">
-  <img alt="177 active days in the last year" src="out/heatmap-light.svg?v=71652d7e">
+  <source media="(prefers-color-scheme: dark)" srcset="out/heatmap-dark.svg?v=b4992f1d">
+  <img alt="178 active days in the last year" src="out/heatmap-light.svg?v=40ab9de0">
 </picture>
 
 <picture>
