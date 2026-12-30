@@ -10,8 +10,8 @@
 </div>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=5677d909">
-  <img alt="3594 contributions in the last year" src="out/hero-light.svg?v=a856368d">
+  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=b80f98ae">
+  <img alt="3598 contributions in the last year" src="out/hero-light.svg?v=491c0e8c">
 </picture>
 
 <p align="center"><a href="https://forze.in">forze.in</a> &nbsp;·&nbsp; <a href="https://linkedin.com/in/arhambegani">linkedin</a></p>
