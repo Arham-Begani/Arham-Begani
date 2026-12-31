@@ -10,8 +10,8 @@
 </div>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=e262fdeb">
-  <img alt="3583 contributions in the last year" src="out/hero-light.svg?v=0422381b">
+  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=def412a3">
+  <img alt="3590 contributions in the last year" src="out/hero-light.svg?v=034168fa">
 </picture>
 
 <p align="center"><a href="https://forze.in">forze.in</a> &nbsp;·&nbsp; <a href="https://linkedin.com/in/arhambegani">linkedin</a></p>
@@ -107,6 +107,9 @@ Historical landings, manually verified against upstream commits. These receipts 
 | Project | Contribution | Status |
 | --- | --- | --- |
 | [iggy](https://github.com/apache/iggy) | [fix(node): validate u32 inputs in shared encoder helper · #5620](https://github.com/apache/iggy/pull/5620) | Open |
+| [dify](https://github.com/langgenius/dify) | [test(api): construct PluginToolProviderController via \_\_init\_\_ · #49762](https://github.com/langgenius/dify/pull/49762) | Open |
+| [dify](https://github.com/langgenius/dify) | [test(api): construct ClickZettaVolumeStorage via \_\_init\_\_ · #49754](https://github.com/langgenius/dify/pull/49754) | Open |
+| [dify](https://github.com/langgenius/dify) | [test(api): construct LogstoreAPIWorkflowRunRepository via \_\_init\_\_ · #49752](https://github.com/langgenius/dify/pull/49752) | Open |
 | [argo-cd](https://github.com/argoproj/argo-cd) | [chore(ui): migrate create-panel-source-type-parameters from DataLoade… · #32067](https://github.com/argoproj/argo-cd/pull/32067) | Open |
 | [recharts](https://github.com/recharts/recharts) | [refactor(chart): memoize preloadedState in CartesianChart and PolarChart · #8955](https://github.com/recharts/recharts/pull/8955) | Open |
 | [bokeh](https://github.com/bokeh/bokeh) | [Test ColorBar and image updates when swapping color mappers · #16130](https://github.com/bokeh/bokeh/pull/16130) | Open |
@@ -114,9 +117,6 @@ Historical landings, manually verified against upstream commits. These receipts 
 | [iggy](https://github.com/apache/iggy) | [fix(node): reject truncated user header keys and values · #5591](https://github.com/apache/iggy/pull/5591) | Open |
 | [bokeh](https://github.com/bokeh/bokeh) | [Fix HTMLLabel clipping and offset with level=&quot;overlay&quot; · #16129](https://github.com/bokeh/bokeh/pull/16129) | Open |
 | [argo-cd](https://github.com/argoproj/argo-cd) | [chore(ui): migrate application-sets-list from DataLoader to useViewPr… · #32030](https://github.com/argoproj/argo-cd/pull/32030) | Open |
-| [dify](https://github.com/langgenius/dify) | [test(api): construct PluginToolProviderController via \_\_init\_\_ · #49762](https://github.com/langgenius/dify/pull/49762) | Open |
-| [dify](https://github.com/langgenius/dify) | [test(api): construct LogstoreAPIWorkflowRunRepository via \_\_init\_\_ · #49752](https://github.com/langgenius/dify/pull/49752) | Open |
-| [dify](https://github.com/langgenius/dify) | [test(api): construct ClickZettaVolumeStorage via \_\_init\_\_ · #49754](https://github.com/langgenius/dify/pull/49754) | Open |
 | [recharts](https://github.com/recharts/recharts) | [Open via the Open PR: refactor(types) useGraphicalItemIdentity.ts (recharts) card · #8879](https://github.com/recharts/recharts/pull/8879) | Open |
 | [agent-control-standard](https://github.com/GenAI-Security-Project/agent-control-standard) | [refimpl: add first-stage Rust AGT Guardian · #187](https://github.com/GenAI-Security-Project/agent-control-standard/pull/187) | Open |
 | [petl](https://github.com/petl-developers/petl) | [Check installed wheel and sdist versions in packaging CI · #931](https://github.com/petl-developers/petl/pull/931) | Open |
@@ -175,8 +175,8 @@ Historical landings, manually verified against upstream commits. These receipts 
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/stats-dark.svg?v=94f1bb1e">
-  <img alt="language and repository stats" src="out/stats-light.svg?v=2dd7e46a">
+  <source media="(prefers-color-scheme: dark)" srcset="out/stats-dark.svg?v=4aa5df70">
+  <img alt="language and repository stats" src="out/stats-light.svg?v=bcc86b65">
 </picture>
 
 <picture>
