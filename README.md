@@ -10,8 +10,8 @@
 </div>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=b80f98ae">
-  <img alt="3598 contributions in the last year" src="out/hero-light.svg?v=491c0e8c">
+  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=e262fdeb">
+  <img alt="3583 contributions in the last year" src="out/hero-light.svg?v=0422381b">
 </picture>
 
 <p align="center"><a href="https://forze.in">forze.in</a> &nbsp;·&nbsp; <a href="https://linkedin.com/in/arhambegani">linkedin</a></p>
@@ -55,10 +55,11 @@ The editor side of Forze.
 
 Contributions to public projects outside my own account, refreshed daily from GitHub.
 
-**Merged upstream PRs · 33**
+**Merged upstream PRs · 34**
 
 | Project | Contribution | Status |
 | --- | --- | --- |
+| [recharts](https://github.com/recharts/recharts) | [refactor(types): replace explicit any default with unknown in TypedDa… · #8954](https://github.com/recharts/recharts/pull/8954) | Merged · 2026-12-30 |
 | [bokeh](https://github.com/bokeh/bokeh) | [Fix ContourColorBar orientation changes after rendering · #15987](https://github.com/bokeh/bokeh/pull/15987) | Merged · 2026-12-29 |
 | [recharts](https://github.com/recharts/recharts) | [refactor(types): remove assertion and non-null assertion from trace-b… · #8880](https://github.com/recharts/recharts/pull/8880) | Merged · 2026-12-28 |
 | [recharts](https://github.com/recharts/recharts) | [refactor(types): replace token assertions with type guards in jsDocMa… · #8881](https://github.com/recharts/recharts/pull/8881) | Merged · 2026-12-28 |
@@ -105,8 +106,12 @@ Historical landings, manually verified against upstream commits. These receipts 
 
 | Project | Contribution | Status |
 | --- | --- | --- |
-| [iggy](https://github.com/apache/iggy) | [fix(node): reject truncated user header keys and values · #5591](https://github.com/apache/iggy/pull/5591) | Open |
+| [iggy](https://github.com/apache/iggy) | [fix(node): validate u32 inputs in shared encoder helper · #5620](https://github.com/apache/iggy/pull/5620) | Open |
+| [argo-cd](https://github.com/argoproj/argo-cd) | [chore(ui): migrate create-panel-source-type-parameters from DataLoade… · #32067](https://github.com/argoproj/argo-cd/pull/32067) | Open |
+| [recharts](https://github.com/recharts/recharts) | [refactor(chart): memoize preloadedState in CartesianChart and PolarChart · #8955](https://github.com/recharts/recharts/pull/8955) | Open |
 | [bokeh](https://github.com/bokeh/bokeh) | [Test ColorBar and image updates when swapping color mappers · #16130](https://github.com/bokeh/bokeh/pull/16130) | Open |
+| [bokeh](https://github.com/bokeh/bokeh) | [Preserve explicit default assignments when a theme is applied · #16144](https://github.com/bokeh/bokeh/pull/16144) | Open |
+| [iggy](https://github.com/apache/iggy) | [fix(node): reject truncated user header keys and values · #5591](https://github.com/apache/iggy/pull/5591) | Open |
 | [bokeh](https://github.com/bokeh/bokeh) | [Fix HTMLLabel clipping and offset with level=&quot;overlay&quot; · #16129](https://github.com/bokeh/bokeh/pull/16129) | Open |
 | [argo-cd](https://github.com/argoproj/argo-cd) | [chore(ui): migrate application-sets-list from DataLoader to useViewPr… · #32030](https://github.com/argoproj/argo-cd/pull/32030) | Open |
 | [dify](https://github.com/langgenius/dify) | [test(api): construct PluginToolProviderController via \_\_init\_\_ · #49762](https://github.com/langgenius/dify/pull/49762) | Open |
@@ -170,13 +175,13 @@ Historical landings, manually verified against upstream commits. These receipts 
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/stats-dark.svg?v=17e1817d">
-  <img alt="language and repository stats" src="out/stats-light.svg?v=57f98f1d">
+  <source media="(prefers-color-scheme: dark)" srcset="out/stats-dark.svg?v=94f1bb1e">
+  <img alt="language and repository stats" src="out/stats-light.svg?v=2dd7e46a">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/heatmap-dark.svg?v=7fb704e0">
-  <img alt="178 active days in the last year" src="out/heatmap-light.svg?v=def672e5">
+  <source media="(prefers-color-scheme: dark)" srcset="out/heatmap-dark.svg?v=ac83090f">
+  <img alt="178 active days in the last year" src="out/heatmap-light.svg?v=635f9858">
 </picture>
 
 <picture>
