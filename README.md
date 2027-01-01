@@ -10,8 +10,8 @@
 </div>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=def412a3">
-  <img alt="3590 contributions in the last year" src="out/hero-light.svg?v=034168fa">
+  <source media="(prefers-color-scheme: dark)" srcset="out/hero-dark.svg?v=7ec9d515">
+  <img alt="3594 contributions in the last year" src="out/hero-light.svg?v=87ca6e86">
 </picture>
 
 <p align="center"><a href="https://forze.in">forze.in</a> &nbsp;·&nbsp; <a href="https://linkedin.com/in/arhambegani">linkedin</a></p>
@@ -55,10 +55,11 @@ The editor side of Forze.
 
 Contributions to public projects outside my own account, refreshed daily from GitHub.
 
-**Merged upstream PRs · 34**
+**Merged upstream PRs · 35**
 
 | Project | Contribution | Status |
 | --- | --- | --- |
+| [iggy](https://github.com/apache/iggy) | [fix(node): reject truncated user header keys and values · #5591](https://github.com/apache/iggy/pull/5591) | Merged · 2026-12-31 |
 | [recharts](https://github.com/recharts/recharts) | [refactor(types): replace explicit any default with unknown in TypedDa… · #8954](https://github.com/recharts/recharts/pull/8954) | Merged · 2026-12-30 |
 | [bokeh](https://github.com/bokeh/bokeh) | [Fix ContourColorBar orientation changes after rendering · #15987](https://github.com/bokeh/bokeh/pull/15987) | Merged · 2026-12-29 |
 | [recharts](https://github.com/recharts/recharts) | [refactor(types): remove assertion and non-null assertion from trace-b… · #8880](https://github.com/recharts/recharts/pull/8880) | Merged · 2026-12-28 |
@@ -114,9 +115,7 @@ Historical landings, manually verified against upstream commits. These receipts 
 | [recharts](https://github.com/recharts/recharts) | [refactor(chart): memoize preloadedState in CartesianChart and PolarChart · #8955](https://github.com/recharts/recharts/pull/8955) | Open |
 | [bokeh](https://github.com/bokeh/bokeh) | [Test ColorBar and image updates when swapping color mappers · #16130](https://github.com/bokeh/bokeh/pull/16130) | Open |
 | [bokeh](https://github.com/bokeh/bokeh) | [Preserve explicit default assignments when a theme is applied · #16144](https://github.com/bokeh/bokeh/pull/16144) | Open |
-| [iggy](https://github.com/apache/iggy) | [fix(node): reject truncated user header keys and values · #5591](https://github.com/apache/iggy/pull/5591) | Open |
 | [bokeh](https://github.com/bokeh/bokeh) | [Fix HTMLLabel clipping and offset with level=&quot;overlay&quot; · #16129](https://github.com/bokeh/bokeh/pull/16129) | Open |
-| [argo-cd](https://github.com/argoproj/argo-cd) | [chore(ui): migrate application-sets-list from DataLoader to useViewPr… · #32030](https://github.com/argoproj/argo-cd/pull/32030) | Open |
 | [recharts](https://github.com/recharts/recharts) | [Open via the Open PR: refactor(types) useGraphicalItemIdentity.ts (recharts) card · #8879](https://github.com/recharts/recharts/pull/8879) | Open |
 | [agent-control-standard](https://github.com/GenAI-Security-Project/agent-control-standard) | [refimpl: add first-stage Rust AGT Guardian · #187](https://github.com/GenAI-Security-Project/agent-control-standard/pull/187) | Open |
 | [petl](https://github.com/petl-developers/petl) | [Check installed wheel and sdist versions in packaging CI · #931](https://github.com/petl-developers/petl/pull/931) | Open |
@@ -145,10 +144,11 @@ Historical landings, manually verified against upstream commits. These receipts 
 | [vite](https://github.com/vitejs/vite) | [fix(optimizer): preserve explicit asset queries in dependencies (fix #20285) · #23962](https://github.com/vitejs/vite/pull/23962) | Open |
 
 <details>
-<summary>Closed without merging · 15</summary>
+<summary>Closed without merging · 16</summary>
 
 | Project | Contribution | Status |
 | --- | --- | --- |
+| [argo-cd](https://github.com/argoproj/argo-cd) | [chore(ui): migrate application-sets-list from DataLoader to useViewPr… · #32030](https://github.com/argoproj/argo-cd/pull/32030) | Closed without merge |
 | [biome](https://github.com/biomejs/biome) | [fix(lint/useMathMinMax): treat Math.min/max calls as repeatable and flatten nested fixes · #13793](https://github.com/biomejs/biome/pull/13793) | Closed without merge |
 | [vite](https://github.com/vitejs/vite) | [fix(resolve): prefer tsconfig paths over package.json imports when resolve.tsconfigPaths is enabled · #24507](https://github.com/vitejs/vite/pull/24507) | Closed without merge |
 | [vite](https://github.com/vitejs/vite) | [fix(ssr): throw parse error on undeclared local exports · #24508](https://github.com/vitejs/vite/pull/24508) | Closed without merge |
@@ -175,13 +175,13 @@ Historical landings, manually verified against upstream commits. These receipts 
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/stats-dark.svg?v=4aa5df70">
-  <img alt="language and repository stats" src="out/stats-light.svg?v=bcc86b65">
+  <source media="(prefers-color-scheme: dark)" srcset="out/stats-dark.svg?v=27c4cc81">
+  <img alt="language and repository stats" src="out/stats-light.svg?v=405e1f95">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="out/heatmap-dark.svg?v=ac83090f">
-  <img alt="178 active days in the last year" src="out/heatmap-light.svg?v=635f9858">
+  <source media="(prefers-color-scheme: dark)" srcset="out/heatmap-dark.svg?v=170aa975">
+  <img alt="179 active days in the last year" src="out/heatmap-light.svg?v=8b0971e8">
 </picture>
 
 <picture>
